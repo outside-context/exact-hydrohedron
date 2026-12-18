@@ -1,0 +1,900 @@
+\pdfoutput=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[obeyspaces]{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\linespread{1.05}
+\emergencystretch=2.0em
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.}
+\makeatother
+
+\hypersetup{
+  pdftitle={The Full-Disc Hydrohedron: Sharp Diffusion Bounds and Sound Attenuation Near the Light Cone},
+  pdfauthor={Whetstone Math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cs}{c_s}
+\newcommand{\Hdiff}{\mathcal{H}_{\mathrm{diff}}^{(2)}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\title{\vspace{-2.2em}\bfseries The Full-Disc Hydrohedron: Sharp Diffusion Bounds and\\Sound Attenuation Near the Light Cone}
+\author{Whetstone Math}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\begin{abstract}
+\noindent For any hydrodynamic dispersion branch $\omega(k) = \sum_{n\ge 0}\alpha_{2n+1}k^{2n+1} + i\sum_{n\ge 1}\beta_{2n}k^{2n}$ remaining on the physical sheet throughout a prescribed complex-momentum disc $|k|<R$, relativistic microcausality requires $\ImPart\omega(k)\le |\ImPart k|$ throughout $|k|<R$. In the hydrohedron framework of Heller, Serantes, Spali\'nski, and Withers (\emph{Nature Physics} 2024), necessary bounds were derived from circle moment problems as $|k|\to R$; as they observed, the resulting upper-boundary saturators violate causality inside the disc, an obstruction we trace to the superharmonicity of $\ImPart\omega(k) - |\ImPart k|$ across the real diameter $(-R,R)$.
+
+We establish a necessary-and-sufficient canonical measure representation on the full disc coupling the boundary measure to real-axis linear stability via a Poisson domination inequality, recovering both the circle-only moment cone and the odd, gapless sector of the non-dissipative profile representation of Pajer and Salehian. For pure diffusion, we determine the complete two-dimensional local-disc projection $\Hdiff$ analytically with zero duality gap via a two-node rational Gauss--Radau extremizer, sharpening the unconditional fourth-order ceiling and proving a $C^1$ vertical tangent $R^3\beta_4^{\max}(RD) \sim \frac{64}{5}\sqrt{\frac{2}{21\pi}}\,\sqrt{RD}$ as $RD\to 0^+$. For damped sound, we establish continuum minimax duality, prove a global stiff-fluid bound $R\Gamma_s^{\max}(\cs)\le 2(\frac{48\pi}{5})^{1/3}(1-\cs)^{2/3}\to 0$, certify two-sided continuum brackets up to $\cs=0.999$, and benchmark the local-disc bounds against microscopic and hydrodynamic models. The proved $(1-\cs)^{2/3}$ exponent is not believed sharp against our proved $\Omega(1-\cs)$ primal lower bound and conjectured $(1-\cs)\ln\frac{1}{1-\cs}$ scaling.
+\end{abstract}
+
+\vspace{-0.8em}
+{\small\linespread{0.92}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\section{Introduction}
+\label{sec:intro}
+
+Microscopic causality in a Lorentz-invariant quantum field theory requires the retarded two-point Green's function $\tilde G_R(\omega,\vec k)$ of any local operator in a stationary, homogeneous equilibrium state to be analytic in the forward light-cone tube $\ImPart\omega > |\ImPart\vec k|$~\cite{Heller:2022ejw,Creminelli:2025clsz}. Whenever a physical hydrodynamic mode $\omega(k)$ is analytic on a prescribed disc $|k|<R$ around zero spatial momentum, microcausality—and, independently, covariant linear stability across all Lorentz frames~\cite{Gavassino:2023plb}—excludes singularities from the forward tube and enforces the universal pointwise inequality
+\begin{equation}
+  \ImPart\omega(k) \le |\ImPart k| \qquad \text{for all } k \in \C \text{ with } |k|<R.
+  \label{eq:microcausality}
+\end{equation}
+Here $R$ need not equal the maximal radius of convergence (for entire branches such as $\omega\equiv 0$ or $\omega=\pm k$, $R>0$ is arbitrary). Conversely, as Gavassino and collaborators have emphasized~\cite{Gavassino:2023gdn,Gavassino:2026diff,Gavassino:2026plb,Gavassino:2026dia}, satisfying~\eqref{eq:microcausality} on a single dispersion branch does not by itself guarantee a causal microscopic theory, and on-shell mode collisions can shrink the analyticity radius $R$ toward zero even when off-shell constitutive expansions remain analytic; specifying the complex-$k$ disc $|k|<R$ on which $\omega(k)$ describes physical modes is therefore an essential premise of all hydrohedron-type bounds. For any gapless hydrodynamic dispersion branch obeying the reality condition $\omega(k) = -\overline{\omega(-\bar k)}$ (satisfied both by parity- and time-reversal-symmetric isotropic modes and by boosted modes along the boost axis), the convergent power series on $|k|<R$ takes the form
+\begin{equation}
+  \omega(k) = \sum_{n=0}^{\infty} \alpha_{2n+1} k^{2n+1} + i \sum_{n=1}^{\infty} \beta_{2n} k^{2n},
+  \qquad \alpha_{2n+1}, \beta_{2n} \in \R,
+  \label{eq:hydro_series}
+\end{equation}
+covering both purely diffusive channels ($\alpha_{2n+1}=0$, diffusivity $D=-\beta_2$) and damped sound or boosted-diffusion channels ($\alpha_1 = \cs$, sound attenuation $\Gamma_s = -2\beta_2$).
+
+In two seminal papers, Heller, Serantes, Spali\'nski, and Withers (HSSW)~\cite{Heller:2022ejw,Heller:2023jtd} showed that~\eqref{eq:microcausality} carves out a universal convex geometry—the \emph{hydrohedron}—in the space of dimensionless transport coefficients $\{R^{2n}\alpha_{2n+1}, R^{2n-1}\beta_{2n}\}$. Specifically, HSSW multiplied $|\ImPart k| - \ImPart\omega(k) \ge 0$ on circles $|k|=r<R$ by non-negative trigonometric polynomials, translated the resulting circle positivity into truncated Hausdorff/Toeplitz moment problems~\cite{Krein:1977,Schmudgen:2017}, and sent $r\to R$, obtaining explicit necessary inequalities including
+\begin{align}
+  -\frac{16}{3\pi} &\le R\beta_2 \le 0, \label{eq:hssw_diff1}\\
+  -\frac{64}{15\pi} &\le R^3\beta_4 \le \frac{256 - 15\pi R\beta_2(8+3\pi R\beta_2)}{90\pi}, \label{eq:hssw_diff2}\\
+  -\frac{16}{3\pi} + \frac{\pi}{2}\cs^2 &\le R\beta_2 \le 0 \qquad (|\cs|\le 1). \label{eq:hssw_sound2}
+\end{align}
+HSSW defined the hydrohedron by~\eqref{eq:microcausality} on the full disc $|k|<R$ (with convergence radii previously studied in~\cite{Withers:2018srf,Grozdanov:2019kge,Grozdanov:2019uhi}) and carefully stated~\eqref{eq:hssw_diff1}--\eqref{eq:hssw_sound2} as necessary conditions, supplementing the $r\to R$ circle moment hierarchy with local $r\to 0$ constraints: $R\beta_2 \le 0$, an explicit $\beta_2=0, \beta_4\neq 0$ construction~\cite[Footnote~4]{Heller:2023jtd} (note that HSSW's raw formula $\omega(k) = 4(1+i)\beta_4(i-1+\sqrt{1+ik^2}-i\sqrt{1+k^2})$ breaks the pure-imaginary reality symmetry~\eqref{eq:hydro_series} at $O(k^6)$ unless symmetrized via $\frac{1}{2}(\omega(k)-\overline{\omega(\bar k)})$), the observation that $\beta_2=0\implies \beta_4\le 0$~\cite[Footnote~5]{Heller:2023jtd}, and the ``stiff fluid facet'' proof that $\cs = \pm 1 \implies \omega(k) = \pm k$~\cite[Appendix~C]{Heller:2023jtd} (matching the vanishing viscosity of luminal fluids established earlier from covariant stability~\cite{Gavassino:2023plb}). Moreover, in Appendices~A.1, A.2, and~B of~\cite{Heller:2023jtd}, HSSW constructed formal boundary saturators carrying poles on $|k|=R$ and observed in Appendices~B.1--B.2 (without a general analytic proof or quantitative tightening) that while the lower-edge saturator $R^3\beta_4 = -\frac{64}{15\pi}$ violates~\eqref{eq:microcausality} only outside the unit disc and lies in the closure of the hydrohedron, the diffusion upper-boundary and sound $m=2$ saturators already violate causality inside the unit disc (near $k^2=1$ for sound) and therefore do not belong to the closure. (Likewise, our sharp full-disc extremizers on $|k|<R$ carry singularities on $\partial\D$ and are sharp for the local-disc analytic class~\eqref{eq:microcausality} rather than globally causal dispersion relations on all of $\C$.)
+
+What has remained open is the exact characterization of the closure and boundary of the full-disc hydrohedron on $|k|<R$—simultaneously coupling the $r\to R$ boundary behavior to the entire real-axis interior $r\in(0,R)$—together with quantitative sharp bounds and rigorous proofs for the diffusion and sound cross-sections. Recent 2024--2026 progress has resolved adjacent regimes and noted related open directions without closing this dissipative full-disc gap:
+\begin{itemize}
+  \item For \emph{non-dissipative} analytic branches ($\beta_{2n}=0$, so $\ImPart\omega(x)\equiv 0$ automatically on real $x\in(-R,R)$), Creminelli, Mancini, and McBlain~\cite{Creminelli:2026cmm} reformulated $|\ImPart\omega|\le|\ImPart k|$ via classical typically real functions~\cite{Rogosinski:1932,Robertson:1935} $k\pm\omega(k)$ and Toeplitz determinants—noting in footnote~12 that a dissipative comparison with HSSW is work in progress together with B.~Salehian and B.~Withers, and anticipating in their conclusions that bounds becoming stringent as $\cs\to 1$ persist once dissipation is included—while Pajer and Salehian~\cite{Pajer:2026ps} established a one-to-one correspondence with bounded profiles $-1\le q(x)\le 1$ (allowing even, odd, and mixed real branches) and sharp Markov $L$-moment bounds, explicitly highlighting the extension to dissipative modes as an open problem (\emph{``adding dissipation, i.e.\ complex Taylor coefficients where the profile is no longer bounded from below''}). In parallel, a companion non-dissipative preprint~\cite{Whetstone:2026sq} derives sharp bounds for squared dispersion relations $\omega^2(k)$ with interior branch points, contrasting cleanly with the dissipative single-branch problem studied here.
+  \item For \emph{finite-order polynomial} dispersion relations $P(\omega,k)=0$ (such as MIS and BDNK), UV-complete transport, and boost-breaking effective theories, Hui, Nicolis, Podo, and Zhou~\cite{Hui:2025hnz} derived a first-order parametric cutoff $\Lambda_{\mathrm{UV}}\lesssim (1-\cs)/\gamma_s$ for near-luminal sound poles (motivating an all-orders disc bound), Hoult and Kovtun~\cite{Hoult:2023clg} established necessary and sufficient causality criteria for polynomial equations, Serantes~\cite{Serantes:2026ser} used Knese's determinantal theorem to prove $\tau_\star$-normalized transport bounds (including a stiff-limit attenuation bound $\frac{1}{2}\Gamma_s \le (\nu^2-\cs^2)\tau_\star$) and resolved saturation and model-rigidity for those $\tau_\star$-normalized bounds (Question~(3) of~\cite{Serantes:2026ser}, contrasting with the local-disc $R$-normalized hydrohedron), Gavassino~\cite{Gavassino:2026prx} developed a Lorentzian-geometric framework in the $\{i\omega,ik\}$ plane for purely relaxational spectra ($\tau_g$-normalized), Hippert, Noronha, and Romatschke~\cite{Hippert:2024hnr} constrained the speed of sound in nuclear matter from transport, Brants~\cite{Brants:2026uv} studied causal UV completions of relativistic hydrodynamics and potential velocity-dependent strengthenings of hydrohedron bounds, Gavassino, Zhou, and Noronha~\cite{Gavassino:2026nn} exhibited non-normal kinetic theories realizing vanishing diffusivity ($D=0$) with surviving quartic hydrodynamics, and Hoult~\cite{Hoult:2025ani} analyzed anisotropic direction-dependent convergence radii $R(\theta)$.
+\end{itemize}
+
+\subsection{Why the Single-Circle Moment Problem Is Strictly Non-Sharp on \texorpdfstring{$|k|<R$}{|k| < R}}
+
+The mathematical obstruction is elementary yet decisive. On the unit disc $\D = \{|k|<1\}$ (rescaling $k\mapsto R k$, $\omega\mapsto R\omega$), the function $k\mapsto\ImPart\omega(k)$ is harmonic, whereas $k\mapsto|\ImPart k| = \max(\ImPart k, -\ImPart k)$ is \emph{subharmonic} on $\D$—harmonic on $\D\setminus\R$, with a positive distributional Laplacian $\Delta|\ImPart k| = 2\delta(\ImPart k)$ concentrated on the real diameter $(-1,1)$. Consequently, the difference $h(k) := \ImPart\omega(k) - |\ImPart k|$ is \emph{superharmonic} on $\D$: enforcing $h \le 0$ near $\partial\D$ alone does \emph{not} imply $h(k)\le 0$ in the interior!
+
+Splitting $\D$ along the real axis into the upper and lower half-discs $\D_\pm = \{k\in\D : \pm\ImPart k > 0\}$, where $|\ImPart k| = \pm\ImPart k$ is harmonic, motivates the exact geometry: for any $\omega$ holomorphic on $\D$ and continuous on $\overline{\D}$, the maximum principle on $\D_\pm$ shows that~\eqref{eq:microcausality} holds on $\D$ if and only if
+\begin{equation}
+  \ImPart\omega(e^{i\theta}) \le |\sin\theta| \quad (\forall \theta\in[0,2\pi])
+  \qquad\text{AND}\qquad
+  \ImPart\omega(x) \le 0 \quad (\forall x\in(-1,1)).
+  \label{eq:circle_plus_real}
+\end{equation}
+For general holomorphic branches on the open disc $\D$ (which need not extend continuously to $\partial\D$—indeed, our sharp extremizers carry boundary singularities on $\partial\D$), the pointwise boundary inequality in~\eqref{eq:circle_plus_real} is replaced by the exact Riesz--Herglotz positive harmonic measure / $\liminf$ characterization established in Theorem~\ref{thm:structure}. In the non-dissipative limit ($\beta_{2n}=0$), $\ImPart\omega(x)\equiv 0$ on $(-1,1)$ holds automatically, which is why single-circle profiles~\cite{Pajer:2026ps} are already exact on $\D$. In the dissipative case, however, simultaneously coupling the $r\to R$ boundary behavior to the real-axis linear-stability condition $\ImPart\omega(x) = \sum_{n=1}^\infty \beta_{2n}x^{2n} \le 0$ across all $x\in(-1,1)$ produces a genuine, non-redundant infinite family of interior constraints. Omitting this simultaneous coupling in the $r\to R$ circle moment problem produces two immediate artifacts in~\eqref{eq:hssw_diff2}--\eqref{eq:hssw_sound2}:
+\begin{enumerate}
+  \item At $R\beta_2=0$,~\eqref{eq:hssw_diff2} allows $R^3\beta_4\le +\frac{128}{45\pi}\approx +0.9054$, whereas real-axis stability forces $R^3\beta_4\le 0$.
+  \item At $\cs=1$,~\eqref{eq:hssw_sound2} allows $R\Gamma_s \le \frac{32}{3\pi}-\pi \approx 0.2537 > 0$, creating a discontinuous jump against Appendix~C's stiff-fluid value $R\Gamma_s = 0$. In~\cite[Footnote~2]{Heller:2023jtd}, HSSW flagged this leftover range at $|\alpha_1|=1$ and speculated that it might be reached via a limit $\alpha_1\to\pm 1$, $R\to\infty$, $\beta_2,\alpha_3\to 0$ with $R\beta_2$ and $R^2\alpha_3$ finite; Theorem~\ref{thm:stiff_global} rigorously rules out any such finite nonzero $R\beta_2$ limit.
+\end{enumerate}
+More fundamentally, Proposition~\ref{prop:hssw_instab} gives a rigorous proof and quantitative witness showing that \emph{every} saturator of the upper boundary of~\eqref{eq:hssw_diff2} (for $R\beta_2 > -\frac{16}{3\pi}$) and of~\eqref{eq:hssw_sound2} (for $\cs>0$) already violates linear stability ($\ImPart\omega(x)>0$) strictly inside the real diameter $(-R,R)$, whereas the lower edge of~\eqref{eq:hssw_diff2} remains sharp.
+
+\subsection{Summary of Main Results}
+
+\begin{enumerate}
+  \item \textbf{Canonical Poisson-Domination Representation (Theorem~\ref{thm:structure}, Remark~\ref{rem:unification}):} An analytic series~\eqref{eq:hydro_series} on $\D$ satisfies~\eqref{eq:microcausality} on all of $\D$ if and only if its even and odd parts are represented uniquely by a probability measure $d\sigma$ and a dominated signed measure $|d\rho|\le d\sigma$ with $d\rho(\{0\})=0$ on $[0,\pi/2]$ obeying the real-axis Poisson domination inequality~\eqref{eq:poisson_dom}. Dropping~\eqref{eq:poisson_dom} recovers the $r\to R$ circle moment cone of HSSW~\cite{Heller:2023jtd}; saturating~\eqref{eq:poisson_dom} with equality ($d\sigma(\theta)=\sin\theta\,d\theta$) recovers the odd, gapless sector (even profiles $q(-x)=q(x)$) of Pajer--Salehian~\cite{Pajer:2026ps}.
+  \item \textbf{Complete 2D Diffusion Hydrohedron (Theorem~\ref{thm:diffusion}, Remark~\ref{rem:gauss_radau}):} We determine $\Hdiff$ completely. Its lower edge $R^3\beta_4 \ge -\frac{64}{15\pi}$ is sharp on $R\beta_2\in[-\frac{16}{3\pi},0]$, while its curved upper boundary is parametrized analytically (via a unique 1D transcendental root) with zero primal--dual gap by a single-atom real-axis dual measure ($F(x)=8x(x-x_1)^2/(t+x)\ge 0$) and a matching two-atom primal extremizer $\omega_*(k)$, which is a two-node rational Gauss--Radau quadrature rule~\cite{Gautschi:2001,LopezLagomasino:2008,Alahmadi:2022} for $(t_0+x)^{-2}d\mu(x)$ whose global admissibility follows from a negative-remainder rational identity. The unconditional maximum sharpens from $\frac{56}{15\pi}\approx 1.18836$ to $R^3\beta_4 \le 1.1463286822\dots$, and as $RD\to 0^+$ the upper boundary meets the vertical facet $RD=0$ (realized analytically by our bottom-edge family at $\alpha=\frac{2}{3}$, by symmetrizing~\cite[Footnote~4]{Heller:2023jtd}, and physically by non-normal kinetic theories~\cite{Gavassino:2026nn}) with a $C^1$ vertical tangent obeying $\lim_{RD\to 0^+}R^3\beta_4^{\max}(RD)/\sqrt{RD} = \frac{64}{5}\sqrt{\frac{2}{21\pi}}$.
+  \item \textbf{Sound Attenuation Strong Duality, Stiff-Fluid Global Bound, and Certified Continuum Brackets (Theorems~\ref{thm:sound_dual}--\ref{thm:stiff_global}, Table~\ref{tab:sound_cert}, Proposition~\ref{prop:a3_lower}):} We prove continuum strong duality for $R\Gamma_s^{\max}(\cs)$ via the Kneser--Fan/Sion minimax theorem, construct a one-atom quartic certificate $2(u-u_1)^2(u-u_2)^2/(t+u^2)\ge 0$ proving strict sharpening below~\eqref{eq:hssw_sound2} for every $\cs\in(0,1]$, prove via a Stieltjes representation the global non-asymptotic bound $R\Gamma_s^{\max}(\cs) \le 2(\frac{48\pi}{5})^{1/3}(1-\cs)^{2/3}\to 0$ (not believed sharp against our $\Omega(1-\cs)$ primal lower bound), and certify outward-rounded continuum two-sided brackets up to $\cs=0.999$. For the $(\cs, R^2\alpha_3)$ cross-section, Proposition~\ref{prop:a3_lower} proves strict lower-boundary tightening for all $\cs\in[0,1]\setminus\{\frac{8}{3\pi}\}$ and exact contact at $\cs = \frac{8}{3\pi}$, accompanied by discretized LP cross-sections and the open logarithmic Conjecture~\ref{conj:log_law}.
+  \item \textbf{Physical Benchmarks and Verification Archive (Sections~\ref{sec:benchmarks}--\ref{sec:formal}):} We benchmark all bounds against holographic $\mathcal{N}=4$ SYM, conformal RTA kinetic theory (distinguishing physical-sheet cut crossings from continued Taylor convergence radii~\cite{Heller:2020uuy}), conformal MIS, Maxwell--Cattaneo (rest-frame and boosted), conformal BDNK sound~\cite{Serantes:2026ser}, and causal $3\times 3$ symmetric-hyperbolic diffusion, and analyze the stark contrast between the extreme corners ($RD\to 0^+$, $\cs\to 1^-$) and conformal models ($\cs=1/\sqrt{3}$). The companion archive supplies an auxiliary Lean~4 (\texttt{v4.36.0}) algebraic sanity-check core (ordered-field identities and five cleared-integer inequalities only; all analytic theorems are proved classically on paper), a pure-stdlib 6-suite numerical and continuum-enclosure verifier, and optional scripts regenerating exploratory LP tables and figures.
+\end{enumerate}
+
+\section{Canonical Measure Representation on the Full Disc}
+\label{sec:structure}
+
+Without loss of generality, rescale momenta and frequencies by $R$ so that $R=1$ and $\omega(k)$ is holomorphic on the open unit disc $\D = \{k\in\C : |k|<1\}$ with expansion~\eqref{eq:hydro_series}. Split $\omega = \omega_{\mathrm{odd}} + \omega_{\mathrm{even}}$, where
+\begin{equation}
+  \omega_{\mathrm{odd}}(k) = \sum_{n=0}^{\infty}\alpha_{2n+1}k^{2n+1},
+  \qquad
+  \omega_{\mathrm{even}}(k) = i\sum_{n=1}^{\infty}\beta_{2n}k^{2n} =: i g(k^2),
+\end{equation}
+so $g(t) = \sum_{n=1}^\infty \beta_{2n}t^n$ is holomorphic on $\D$, real on $(-1,1)$, and $g(0)=0$. Note the exact reflection symmetries
+\begin{equation}
+  \ImPart\omega_{\mathrm{even}}(-\bar k) = \ImPart\omega_{\mathrm{even}}(\bar k) = \ImPart\omega_{\mathrm{even}}(k),
+  \qquad
+  \ImPart\omega_{\mathrm{odd}}(-\bar k) = \ImPart\omega_{\mathrm{odd}}(k) = -\ImPart\omega_{\mathrm{odd}}(\bar k).
+  \label{eq:symmetries}
+\end{equation}
+In particular, $\ImPart\omega(\bar k) = \ImPart\omega(-k)$, so~\eqref{eq:microcausality} on $\D$ is equivalent to requiring both $k-\omega(k)$ and $k-\omega(-k)$ to have non-negative imaginary part on the upper half-disc $\D_+ = \{k\in\D : \ImPart k > 0\}$, or equivalently
+\begin{equation}
+  \ImPart\omega_{\mathrm{even}}(k) + |\ImPart\omega_{\mathrm{odd}}(k)| \le |\ImPart k|
+  \qquad (\forall k \in \D).
+  \label{eq:even_odd_equiv}
+\end{equation}
+For pure diffusion ($\omega_{\mathrm{odd}}\equiv 0$), substituting $t=k^2\in\D$ and using $(\ImPart k)^2 = (|k^2|-\RePart k^2)/2$ converts~\eqref{eq:microcausality} into the moving slit-disc harmonic inequality
+\begin{equation}
+  \RePart g(t) \le \sqrt{\frac{|t| - \RePart t}{2}} \qquad (\forall t \in \D),
+  \label{eq:slit_disc}
+\end{equation}
+the dissipative counterpart of the non-dissipative moving-parabola constraint $|f(t)|-\RePart f(t)\le |t|-\RePart t$ for $f(t):=\omega(k)^2$ (with $t=k^2$)~\cite{Whetstone:2026sq}.
+
+Let $U_{\mathrm{harm}}(k)$ be the unique harmonic function on $\D$ extending continuously to $|\sin\theta|$ on $\partial\D$:
+\begin{equation}
+  U_{\mathrm{harm}}(r e^{i\theta}) := \frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)|\sin\psi|\,d\psi
+  = \RePart\!\left[\frac{2}{\pi}\left(\frac{1}{k} - k\right)\arctanh(k)\right],
+  \label{eq:Uharm}
+\end{equation}
+where $P_r(\phi) = \frac{1-r^2}{1-2r\cos\phi+r^2}$ is the Poisson kernel. Along the real diameter $k = x \in (-1,1)$, setting $s = x^2 \in [0,1)$, we obtain the elementary real-axis majorant
+\begin{equation}
+  \Phi(s) := U_{\mathrm{harm}}(\sqrt{s})
+  = \frac{1}{\pi}\int_0^{\pi}\sin(\phi/2)\,P_s(\phi)\,d\phi
+  = \frac{2}{\pi}\left(\frac{1}{\sqrt{s}} - \sqrt{s}\right)\arctanh(\sqrt{s})
+  = \frac{2}{\pi} - \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{s^n}{4n^2 - 1}.
+  \label{eq:Phi_def}
+\end{equation}
+
+\begin{theorem}[Canonical Poisson-Domination Representation]
+\label{thm:structure}
+A holomorphic function $\omega(k) = \sum_{n\ge 0}\alpha_{2n+1}k^{2n+1} + i\sum_{n\ge 1}\beta_{2n}k^{2n}$ ($\alpha_{2n+1},\beta_{2n}\in\R$) on $\D$ satisfies full-disc microcausality $\ImPart\omega(k)\le |\ImPart k|$ for all $k\in\D$ if and only if there exist a Borel probability measure $d\sigma$ on $[0,\pi/2]$ and a real signed Borel measure $d\rho$ on $[0,\pi/2]$ such that:
+\begin{enumerate}
+  \item \textup{(Real-axis Poisson domination)} For every $s\in[0,1)$,
+  \begin{equation}
+    \frac{2}{\pi}\int_0^{\pi/2} \frac{1-s^2}{(1-s)^2 + 4s\sin^2\theta}\,d\sigma(\theta) \ge \Phi(s);
+    \label{eq:poisson_dom}
+  \end{equation}
+  \item \textup{(Dispersive domination and normalization)} $|d\rho| \le d\sigma$ as measures on $[0,\pi/2]$ (i.e.\ $d\sigma \pm d\rho \ge 0$), with $d\rho(\{0\}) = 0$;
+  \item \textup{(Exact moment formulas)} For all $n\ge 1$ and $m\ge 0$,
+  \begin{equation}
+    \beta_{2n} = -\frac{4}{\pi(4n^2 - 1)} - \frac{4}{\pi}\int_0^{\pi/2}\cos(2n\theta)\,d\sigma(\theta),
+    \qquad
+    \alpha_{2m+1} = \frac{4}{\pi}\int_0^{\pi/2}\sin\big((2m+1)\theta\big)\,d\rho(\theta).
+    \label{eq:moments}
+  \end{equation}
+\end{enumerate}
+The pair $(d\sigma, d\rho)$ is uniquely determined by $\omega$.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Because $k\mapsto|\ImPart k| = \max(\ImPart k,-\ImPart k)$ is subharmonic on $\D$, continuous on $\overline{\D}$, and agrees with the harmonic function $U_{\mathrm{harm}}$ on $\partial\D$, we have $|\ImPart k|\le U_{\mathrm{harm}}(k)$ for all $k\in\D$. Hence both harmonic functions
+\[
+  u_+(k) := U_{\mathrm{harm}}(k) - \ImPart\omega(k),
+  \qquad
+  u_-(k) := U_{\mathrm{harm}}(k) - \ImPart\omega(-k)
+\]
+are non-negative on all of $\D$. By the classical Riesz--Herglotz representation theorem on $\D$~\cite{Rudin:1987}, there exist unique finite positive Borel measures $d\mu_+, d\mu_-$ on $\T=[0,2\pi)$ such that $u_\pm(re^{i\theta}) = \frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)\,d\mu_\pm(\psi)$ on $\D$. Define $d\tilde\sigma := \frac{1}{2}(d\mu_+ + d\mu_-)\ge 0$ and $d\tilde\rho := \frac{1}{2}(d\mu_- - d\mu_+)$; clearly $|d\tilde\rho|\le d\tilde\sigma$. Since $\omega(0)=0$, evaluating at $k=0$ gives $\frac{1}{2\pi}\int_0^{2\pi} d\tilde\sigma = U_{\mathrm{harm}}(0) = \frac{2}{\pi}$, hence $\int_0^{2\pi} d\tilde\sigma = 4$. By~\eqref{eq:symmetries}, $d\tilde\sigma$ is invariant under $\psi\mapsto -\psi$ and $\psi\mapsto \pi-\psi$, while $d\tilde\rho$ is invariant under $\psi\mapsto \pi-\psi$ and odd under $\psi\mapsto -\psi$; in particular, oddness under $\psi\mapsto -\psi$ forces $d\tilde\rho(\{0\}) = d\tilde\rho(\{\pi\}) = 0$. Folding the four quadrants onto $[0,\pi/2]$ via the pushforward $q(\psi) := \arcsin|\sin\psi|$ by setting $d\sigma := \frac{1}{4}q_*(d\tilde\sigma)$ (so that $\int_0^{\pi/2} d\sigma = \frac{1}{4}\int_0^{2\pi} d\tilde\sigma = 1$, handling boundary atoms at $\theta\in\{0,\pi/2\}$ automatically without manual halving) and $d\rho := \frac{1}{4}q_*(\operatorname{sgn}(\sin\psi)\,d\tilde\rho)$ yields a unique probability measure $d\sigma$ and a unique signed measure $d\rho$ on $[0,\pi/2]$ with $|d\rho|\le d\sigma$ and $d\rho(\{0\}) = 0$ (without the $d\rho(\{0\})=0$ normalization, adding $a\delta_0$ with $|a|\le d\sigma(\{0\})$ would preserve $|d\rho|\le d\sigma$ and leave~\eqref{eq:moments} unchanged since $\sin(0)=0$). Using the exact Fourier expansion $|\sin\theta| = \frac{2}{\pi} - \frac{4}{\pi}\sum_{n\ge 1}\frac{\cos(2n\theta)}{4n^2-1}$ and matching coefficients of $r^{2n}\cos(2n\theta)$ and $r^{2m+1}\sin((2m+1)\theta)$ yields~\eqref{eq:moments} and
+\begin{equation}
+  g(s) = \ImPart\omega_{\mathrm{even}}(\sqrt{s}) = \Phi(s) - \frac{2}{\pi}\int_0^{\pi/2}\frac{1-s^2}{1-2s\cos(2\theta)+s^2}\,d\sigma(\theta)
+  \qquad (s\in[0,1)).
+  \label{eq:g_poisson}
+\end{equation}
+Since $1-2s\cos(2\theta)+s^2 = (1-s)^2 + 4s\sin^2\theta$, real-axis stability $g(s)\le 0$ for all $s\in[0,1)$ is identically~\eqref{eq:poisson_dom}.
+
+\emph{Sufficiency.} Conversely, given $(d\sigma,d\rho)$ satisfying (1)--(2), define the four quadrant unfolding maps $\tau_1(\theta)=\theta$, $\tau_2(\theta)=\pi-\theta$, $\tau_3(\theta)=\pi+\theta$, and $\tau_4(\theta)=2\pi-\theta$ from $[0,\pi/2]$ into $\T=[0,2\pi)$ (interpreting $2\pi\equiv 0$), and set $d\tilde\sigma := \sum_{j=1}^4 (\tau_j)_* d\sigma$ and $d\tilde\rho := \sum_{j=1}^4 \epsilon_j (\tau_j)_* d\rho$ with $(\epsilon_1,\epsilon_2,\epsilon_3,\epsilon_4)=(+1,+1,-1,-1)$. Then $d\tilde\sigma$ and $d\tilde\rho$ carry the quadrant symmetries of~\eqref{eq:symmetries}, satisfy $\frac{1}{4}q_*(d\tilde\sigma)=d\sigma$ and $\frac{1}{4}q_*(\operatorname{sgn}(\sin\psi)\,d\tilde\rho)=d\rho$ (since $d\rho(\{0\})=0$ and $\tau_1(\pi/2)=\tau_2(\pi/2)=\pi/2$, $\tau_3(\pi/2)=\tau_4(\pi/2)=3\pi/2$), and obey $d\mu_\pm := d\tilde\sigma \mp d\tilde\rho \ge 0$ on $\T$. Form the positive harmonic functions $u_\pm(k) = \frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)\,d\mu_\pm(\psi)\ge 0$ on $\D$. The holomorphic function $\omega(k)$ defined by~\eqref{eq:moments} satisfies $\ImPart\omega(\pm k) = U_{\mathrm{harm}}(k) - u_\pm(k)$ on $\D$. Consider the harmonic functions $v_\pm(k) := \ImPart k - \ImPart\omega(\pm k) = (\ImPart k - U_{\mathrm{harm}}(k)) + u_\pm(k)$ on the bounded domain $\D_+$. We check $\liminf_{k\to\zeta,\,k\in\D_+} v_\pm(k) \ge 0$ at every boundary point $\zeta\in\partial\D_+$:
+\begin{itemize}
+  \item For $\zeta = e^{i\theta}$ with $\theta\in(0,\pi)$ and for the two corner points $\zeta = \pm 1$: $\ImPart k - U_{\mathrm{harm}}(k)$ extends continuously to $\overline{\D_+}$ and equals $\sin\theta - |\sin\theta| = 0$ on the entire closed upper semicircle (including $\zeta=\pm 1$). Since $u_\pm(k)\ge 0$ everywhere on $\D$, $\liminf_{k\to\zeta} v_\pm(k) \ge 0 + 0 = 0$.
+  \item For $\zeta = x\in(-1,1)$: $v_\pm$ is continuous at $x$ and equals $-g(x^2)\ge 0$ by~\eqref{eq:poisson_dom} and~\eqref{eq:g_poisson}.
+\end{itemize}
+By the minimum principle for harmonic functions on $\D_+$, $v_\pm(k)\ge 0$ throughout $\D_+$. By~\eqref{eq:symmetries}, this implies $\ImPart\omega(k)\le |\ImPart k|$ on all of $\D$.
+\end{proof}
+
+\begin{remark}[Recovery of Circle-Only and Non-Dissipative Limits]
+\label{rem:unification}
+Theorem~\ref{thm:structure} places both prior frameworks into a single geometric hierarchy:
+\begin{enumerate}
+  \item \textbf{Non-dissipative limit ($\beta_{2n}\equiv 0$):} Setting $g(s)\equiv 0$ in~\eqref{eq:g_poisson} forces equality in~\eqref{eq:poisson_dom} for all $s\in[0,1)$; matching the Taylor coefficients $\beta_{2n}=0$ fixes every cosine moment $\int_0^{\pi/2}\cos(2n\theta)\,d\sigma(\theta) = -\frac{1}{4n^2-1}$ ($n\ge 1$), which by uniform density of $\operatorname{span}\{\cos(2n\theta)\}_{n\ge 0}$ in $C([0,\pi/2])$ uniquely forces $d\sigma(\theta) = \sin\theta\,d\theta$. Condition (2) then reads $d\rho(\theta) = p(\theta)\sin\theta\,d\theta$ with $|p(\theta)|\le 1$, recovering the \emph{odd, gapless sector} (corresponding to even bounded profiles $q(-x)=q(x)$ via $q(\cos\theta):=p(\theta)$) of the real-dispersion profile representation of Pajer and Salehian~\cite{Pajer:2026ps}; their full profile space additionally accommodates even and mixed-parity real dispersion branches outside the reality symmetry $\omega(k)=-\overline{\omega(-\bar k)}$ imposed in~\eqref{eq:hydro_series}.
+  \item \textbf{Single-circle moment cone of HSSW~\cite{Heller:2023jtd}:} Dropping the interior real-axis constraint~\eqref{eq:poisson_dom} leaves an unconstrained probability measure $d\sigma$ on $[0,\pi/2]$ with $|d\rho|\le d\sigma$. Under the four-quadrant unfolding in the proof of Theorem~\ref{thm:structure}, this condition is equivalent to the non-negativity of $d\mu_\pm = d\tilde\sigma \mp d\tilde\rho$ on $\T$, i.e.\ precisely to positivity of the $r\to R^-$ circle moment functionals $\int_0^{2\pi} P(\theta)\big(|\sin\theta| - \ImPart\omega(r e^{i\theta})/r\big)\,d\theta \ge 0$ for every non-negative trigonometric polynomial $P(\theta)$ in~\cite{Heller:2023jtd}; intersecting this $r\to R$ circle cone with HSSW's separate local $r\to 0$ constraints $R\beta_2 \le 0$ and $|\cs|\le 1$ recovers~\eqref{eq:hssw_diff1}--\eqref{eq:hssw_sound2}. What Theorem~\ref{thm:structure} newly captures is the simultaneous coupling between the $r\to R$ boundary measure and real-axis stability across the full interior $r\in(0,R)$.
+\end{enumerate}
+\end{remark}
+
+\section{Complete 2D Diffusion Hydrohedron}
+\label{sec:diffusion}
+
+Specializing to purely diffusive modes ($\alpha_{2m+1}=0$, $d\rho=0$), we determine the complete exact two-dimensional projection
+\[
+  \Hdiff := \big\{(R\beta_2, R^3\beta_4) \in \R^2 : \omega(k)=i\sum_{n=1}^\infty \beta_{2n}k^{2n} \text{ obeys~\eqref{eq:microcausality} on } |k|<R\big\}.
+\]
+
+\subsection{Interior Real-Axis Instability of Single-Circle Saturators}
+
+\begin{proposition}[Interior Instability of HSSW Circle-Only Saturators]
+\label{prop:hssw_instab}
+Let $d\sigma$ be any probability measure on $[0,\pi/2]$ with support bounded away from $0$, i.e.\ $\operatorname{supp}(d\sigma)\subset[\theta_0,\pi/2]$ for some $\theta_0>0$. Then the associated circle-causal dispersion relation obeys $\ImPart\omega(\sqrt{s_*}R) = R\,g(s_*) > 0$ for some $s_*\in(0,1)$, violating real-axis linear stability strictly inside $(-R,R)$. In particular, every point on the upper boundary of~\eqref{eq:hssw_diff2} for $R\beta_2 \in (-\frac{16}{3\pi}, 0]$ (uniquely attained by single-atom measures $d\sigma=\delta_{\theta_1}$ with $x_1=\sin^2\theta_1\in(0,\frac{2}{3}]$ via Jensen's inequality on the strictly convex parabola $x\mapsto x^2$) and every saturator of the sound bound~\eqref{eq:hssw_sound2} for $\cs\in(0,1]$ (uniquely attained by $d\sigma=\delta_{\theta_2}$ with $\sin\theta_2 = \frac{\pi}{4}\cs > 0$ via Cauchy--Schwarz on $\int\sin^2\theta\,d\sigma \ge (\int\sin\theta\,d\sigma)^2$) exhibits an exponential instability strictly inside $|k|<R$.
+\end{proposition}
+
+\begin{proof}
+As $s\to 1^-$, writing $s = 1 - u$ ($u\to 0^+$) in~\eqref{eq:Phi_def} gives $\frac{1}{\sqrt{1-u}}-\sqrt{1-u} = u + O(u^2)$ and $\arctanh(\sqrt{1-u}) = \frac{1}{2}\ln\frac{4}{u} + O(u)$, whence
+\[
+  \Phi(s) = \frac{1}{\pi}(1-s)\ln\!\left(\frac{4}{1-s}\right) + O\!\left((1-s)^2\ln\frac{1}{1-s}\right).
+\]
+By contrast, on $\operatorname{supp}(d\sigma)\subset[\theta_0,\pi/2]$ we have $(1-s)^2+4s\sin^2\theta \ge 4s\sin^2\theta_0$, so
+\[
+  \frac{2}{\pi}\int_0^{\pi/2}\frac{1-s^2}{(1-s)^2+4s\sin^2\theta}\,d\sigma(\theta)
+  \le \frac{1-s^2}{2\pi s \sin^2\theta_0} = O(1-s).
+\]
+Hence $g(s) = \Phi(s) - O(1-s) > 0$ for all $s$ sufficiently close to $1^-$.
+\end{proof}
+
+Concretely, for HSSW's unconditional $\beta_4$-maximizing saturator ($x_1 = 1/2$, $R\beta_2 = -\frac{4}{3\pi}$, $R^3\beta_4 = \frac{56}{15\pi}\approx 1.18836$), direct evaluation gives $\max_{k\in(0,R)} R^{-1}\ImPart\omega_{\mathrm{HSSW}}(k) \approx +0.06576 > 0$ at $k/R \approx 0.8942$ (Fig.~\ref{fig:diffusion}b). Using the classical odd Taylor truncation $S_4(9/10) < \arctanh(9/10)$, Lean~4 (\code{hssw_diffusion_max_b4_interior_instability_witness}) certifies the cleared integer inequality establishing $\frac{\pi}{2}g_{\mathrm{HSSW}}(81/100) > \frac{2}{25}$, proving $R^{-1}\ImPart\omega_{\mathrm{HSSW}}(\frac{9}{10}R) > \frac{4}{25\pi} > 0$.
+
+\subsection{Exact Primal--Dual Solution of \texorpdfstring{$\Hdiff$}{H\_diff\textasciicircum(2)}}
+
+To characterize the upper boundary of $\Hdiff$, fix any slope $\lambda\in\R$ and consider the supporting hyperplane problem $\sup_{(R\beta_2,R^3\beta_4)\in\Hdiff}(R^3\beta_4 + \lambda R\beta_2)$. Writing $x = \sin^2\theta\in[0,1]$ so that $\cos(2\theta) = 1-2x$ and $\cos(4\theta)=8x^2-8x+1$, Theorem~\ref{thm:structure} gives the primal infinite-dimensional linear program
+\begin{multline}
+  M(\lambda) := -\frac{4\lambda}{3\pi} - \frac{4}{15\pi}
+  + \sup_{d\sigma\in\mathcal{P}([0,1])}\bigg\{ -\frac{4}{\pi}\int_0^1 \big[\lambda(1-2x) + (8x^2-8x+1)\big]\,d\sigma(x) \\
+  \;\bigg|\; \frac{2}{\pi}\int_0^1 P_s(x)\,d\sigma(x) \ge \Phi(s)\;\;\forall s\in[0,1) \bigg\},
+  \label{eq:diff_primal}
+\end{multline}
+where $P_s(x) := \frac{1-s^2}{(1-s)^2 + 4sx}$. Dualizing against a scalar multiplier $K\in\R$ (for $\int d\sigma = 1$) and a non-negative Borel measure $d\nu(s)$ on $[0,1)$ (noting that feasibility $F_{K,\nu}(0)\ge 0$ forces $\int_{[0,1)}\frac{1+s}{1-s}\,d\nu(s)\le 2(K+\lambda+1)<\infty$, justifying Tonelli's theorem) yields the weak-duality upper bound
+\begin{equation}
+  M(\lambda) \le \inf_{K\in\R,\,d\nu\ge 0}\left\{ \frac{4}{\pi}K - \frac{4\lambda}{3\pi} - \frac{4}{15\pi} - \int_0^1 \Phi(s)\,d\nu(s) \;\middle|\; F_{K,\nu}(x) \ge 0\;\forall x\in[0,1]\right\},
+  \label{eq:diff_dual}
+\end{equation}
+with dual slack function
+\begin{equation}
+  F_{K,\nu}(x) := K + \lambda(1-2x) + (8x^2 - 8x + 1) - \frac{1}{2}\int_0^1 \frac{1-s^2}{(1-s)^2 + 4sx}\,d\nu(s).
+  \label{eq:diff_slack}
+\end{equation}
+
+\begin{theorem}[Exact Complete 2D Diffusion Hydrohedron $\Hdiff$]
+\label{thm:diffusion}
+The exact full-disc diffusion region $\Hdiff\subset\R^2$ is bounded by three exact analytic pieces:
+\begin{enumerate}
+  \item \textbf{Right vertical edge:} $R\beta_2 \le 0$.
+  \item \textbf{Exact flat bottom edge:} $R^3\beta_4 \ge -\frac{64}{15\pi}$ is sharp for every $R\beta_2 \in [-\frac{16}{3\pi},0]$, attained on $\D$ by the explicit two-atom family $d\sigma_\alpha = (1-\alpha)\delta_0 + \alpha\delta_{\pi/2}$ with $\alpha\in[0,\frac{2}{3}]$. (Whereas HSSW's global-$\C$ definition places these boundary-pole saturators only in the closure~\cite[Appendix~B.1]{Heller:2023jtd}, local-disc causality on $|k|<R$ makes $\Hdiff$ compact and attains the edge on $\D$.)
+  \item \textbf{Exact curved upper boundary (zero duality gap for all $\lambda\in\R$):}
+  \begin{itemize}
+    \item For $\lambda \le -4$, $M(\lambda) = -\frac{16\lambda}{3\pi} - \frac{64}{15\pi}$, uniquely attained at the left corner $(-\frac{16}{3\pi}, -\frac{64}{15\pi})$ ($d\nu=0$, $d\sigma=\delta_0$).
+    \item For every $\lambda > -4$, $M(\lambda)$ is uniquely attained (up to the trivial $s=0$ dual gauge shift $d\nu\mapsto d\nu + w_0\delta_0$, $K\mapsto K + \frac{1}{2}w_0$) with zero duality gap by a single-atom dual measure $d\nu = w\,\delta_{s_0}$ ($s_0\in(0,1)$) whose rational slack numerator factors identically as a double-root cubic:
+    \begin{equation}
+      t = \frac{(1-s_0)^2}{4s_0}, \quad
+      x_1 = \frac{\lambda + 4 - 4t}{8}\in(0,1), \quad
+      K = 8(t+x_1)^2 - \lambda - 1, \quad
+      w = 16\frac{1-s_0}{1+s_0}(t+x_1)^2,
+      \label{eq:diff_1atom_params}
+    \end{equation}
+    satisfying
+    \begin{equation}
+      F_{K,w\delta_{s_0}}(x) = \frac{8x(x - x_1)^2}{t + x} \ge 0 \qquad (\forall x\in[0,1]),
+      \label{eq:diff_cubic_slack}
+    \end{equation}
+    where $s_0 = s_0(\lambda)\in(0,1)$ is the unique minimizer of $J_\lambda(s) := \frac{4}{\pi}K(s) - \frac{4\lambda}{3\pi} - \frac{4}{15\pi} - w(s)\Phi(s)$ on $\{s\in(0,1) : 0<x_1(s)<1\}$. The matching primal extremizer is the explicit elementary holomorphic function ($\cos\phi_1 = 1-2x_1$, $c_0,c_1>0$, $c_0+c_1 = \frac{2}{\pi}$)
+    \begin{equation}
+      \omega_*(k) = i\left[\frac{2}{\pi}\left(\frac{1}{k} - k\right)\arctanh(k) - c_0\frac{1+k^2}{1-k^2} - c_1\frac{1-k^4}{1-2\cos(\phi_1)k^2 + k^4}\right],
+      \label{eq:diff_primal_ext}
+    \end{equation}
+    which touches $0$ tangentially at $k^2=s_0$ ($g_*(s_0)=g_*'(s_0)=0$) and satisfies $\ImPart\omega_*(k)\le|\ImPart k|$ on all of $\D$.
+  \end{itemize}
+  \item \textbf{Sharp unconditional maximum and exact small-$D$ vertical tangent:}
+  \begin{align}
+    \max_{\Hdiff} R^3\beta_4 &= M(0) = 1.14632868222\dots \;<\; \frac{56}{15\pi} \approx 1.18835691, \label{eq:diff_uncond_max}\\
+    \lim_{\lambda\to+\infty} \lambda\,M(\lambda) &= \frac{2048}{525\pi},
+    \qquad
+    \lim_{RD\to 0^+}\frac{\max\{R^3\beta_4 : (-RD, R^3\beta_4)\in\Hdiff\}}{\sqrt{RD}} = \frac{64}{5}\sqrt{\frac{2}{21\pi}},
+    \label{eq:diff_small_D}
+  \end{align}
+  so $R^3\beta_4 \le \frac{64}{5}\sqrt{\frac{2}{21\pi}}\,\sqrt{RD}\,\big(1+o(1)\big)$ as $RD\to 0^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 (Right vertical edge).} Real-axis stability $g(s) = \beta_2 s + \beta_4 s^2 + \dots \le 0$ for $s\in[0,1)$ immediately enforces $R\beta_2 = g'(0) \le 0$ (and $\beta_2=0\implies \beta_4\le 0$). Both endpoints $(0,0)$ (attained by $\omega\equiv 0$, i.e.\ $d\sigma=\sin\theta\,d\theta$) and $(0, -\frac{64}{15\pi})$ (attained in Part 2 at $\alpha=\frac{2}{3}$) lie in $\Hdiff$; by convexity of $\Hdiff$, the entire vertical segment $\{0\}\times[-\frac{64}{15\pi},0]$ belongs to $\Hdiff$.
+
+\emph{Part 2 (Bottom edge).} For $d\sigma_\alpha = (1-\alpha)\delta_0 + \alpha\delta_{\pi/2}$ ($\alpha\in[0,\frac{2}{3}]$),~\eqref{eq:moments} gives $R\beta_2 = -\frac{4}{3\pi} - \frac{4}{\pi}(1-2\alpha) \in [-\frac{16}{3\pi}, 0]$ and $R^3\beta_4 = -\frac{4}{15\pi} - \frac{4}{\pi} = -\frac{64}{15\pi}$ identically. Because every term for $n\ge 2$ in~\eqref{eq:Phi_def} is negative, $\frac{\pi}{2}\Phi(s) \le 1 - \frac{2}{3}s$ for all $s\in[0,1)$. On the other hand, since $\frac{1+s}{1-s} \ge \frac{1-s}{1+s}$ on $[0,1)$, for all $\alpha\le\frac{2}{3}$ we have
+\[
+  (1-\alpha)\frac{1+s}{1-s} + \alpha\frac{1-s}{1+s}
+  \ge \frac{1}{3}\frac{1+s}{1-s} + \frac{2}{3}\frac{1-s}{1+s}
+  = \left(1 - \frac{2}{3}s\right) + \frac{2s^2(3-s)}{3(1-s^2)}
+  \ge 1 - \frac{2}{3}s \ge \frac{\pi}{2}\Phi(s),
+\]
+establishing~\eqref{eq:poisson_dom} algebraically for all $s\in[0,1)$ (certified in Lean as \code{bottom_edge_poisson_dominance_nonneg} and \code{bottom_edge_alpha_shift_nonneg}).
+
+\emph{Part 3 (Upper boundary).} For $\lambda\le -4$, setting $d\nu=0$ and $K=-\lambda-1$ gives $F_{K,0}(x) = 2(-\lambda-4)x + 8x^2 \ge 0$ on $[0,1]$ with dual value $-\frac{16\lambda}{3\pi}-\frac{64}{15\pi}$, uniquely attained on the primal side by $d\sigma=\delta_0$ (and uniquely attained on the dual side up to the same $s=0$ gauge shift $d\nu\mapsto d\nu + w_0\delta_0$, $K\mapsto K+\frac{1}{2}w_0$ for every $\lambda\le -4$, including $\lambda=-4$, since $g_*(s)<0$ strictly on $(0,1)$ and $F_{K,0}(x)=8x^2$ vanishes uniquely at $x=0$).
+
+For $\lambda > -4$, substituting~\eqref{eq:diff_1atom_params} into~\eqref{eq:diff_slack} with polynomial coefficients $\tilde a_0 = K+\lambda+1 = 8(t+x_1)^2$, $\tilde a_1 = 2\lambda+8 = 8t+16x_1$, and $A = \frac{1-s_0^2}{8s_0}w = 8t(t+x_1)^2$ yields~\eqref{eq:diff_cubic_slack} identically (certified in Lean as \code{diff_cubic_factor_identity} and \code{diff_dual_slack_nonneg}). Hence $J_\lambda(s)$ is a rigorous upper bound on $M(\lambda)$ for every $s\in(0,1)$ with $t = \frac{(1-s)^2}{4s} \in (t_{\min}, t_{\max})$, where $t_{\min} := \max(0, \frac{\lambda-4}{4})$ and $t_{\max} := \frac{\lambda+4}{4}$ are the endpoints of $\{t>0 : 0 < x_1(t) < 1\}$.
+
+To prove uniqueness of the minimizer and zero duality gap, introduce the positive measure $d\mu(x) := \frac{dx}{\pi\sqrt{1-x}}$ on $(0,1)$, which satisfies $\int_0^1 x^k\,d\mu = \frac{2}{\pi}\frac{(2k)!!}{(2k+1)!!}$ (in particular $\frac{2}{\pi},\frac{4}{3\pi},\frac{16}{15\pi}$ for $k=0,1,2$) and $\frac{4s}{1-s^2}\Phi(s) = \int_0^1 \frac{d\mu(x)}{t+x}$ via $x=\sin^2\theta$. Since $w(s)\Phi(s) = 16t(t+x_1)^2\int_0^1\frac{d\mu(x)}{t+x}$ and $\frac{4}{\pi}K(t) = 2\int_0^1(8(t+x_1)^2-\lambda-1)\,d\mu$, the dual objective takes the exact cancellation-free Stieltjes form (using polynomial division $\frac{x(x-x_1)^2}{t+x} = x^2 - \frac{\lambda+4}{4}x + (t+x_1)^2\frac{x}{t+x}$)
+\begin{equation}
+  J_\lambda(t) = -\frac{16\lambda}{3\pi} - \frac{64}{15\pi} + 16\big(t + x_1(t)\big)^2\int_0^1 \frac{x}{t+x}\,d\mu(x)
+  = 16\int_0^1 \frac{x\big(x - x_1(t)\big)^2}{t+x}\,d\mu(x) > 0.
+  \label{eq:J_stieltjes}
+\end{equation}
+Using $(t+x_1(t))' = \frac{1}{2}$ and $x_1'(t) = -\frac{1}{2}$, differentiation in $t$ gives
+\[
+  \frac{dJ_\lambda}{dt} = 16\big(t + x_1(t)\big)\,\Psi(t),
+  \qquad
+  \Psi(t) := \int_0^1 \frac{x\big(x - x_1(t)\big)}{(t+x)^2}\,d\mu(x).
+\]
+As $t\to t_{\max}^-$ ($x_1\to 0^+$), $\Psi(t)\to\int_0^1 \frac{x^2}{(t_{\max}+x)^2}\,d\mu > 0$. As $t\to t_{\min}^+$, either $\lambda > 4$ ($t_{\min} = \frac{\lambda-4}{4} > 0$, $x_1(t_{\min})=1$), giving $\Psi(t_{\min}) = \int_0^1 \frac{x(x-1)}{(t_{\min}+x)^2}\,d\mu < 0$, or $-4<\lambda\le 4$ ($t_{\min}=0$, $x_1(0) = \frac{\lambda+4}{8}\in(0,1]$), giving $\Psi(t)\sim -\frac{x_1(0)}{\pi}\ln\frac{1}{t}\to -\infty$. Moreover, at any zero $t_0$ of $\Psi$, adding $\frac{2}{t_0+x_1(t_0)}\Psi(t_0)=0$ to $\Psi'(t_0)$ yields
+\[
+  \Psi'(t_0) = \int_0^1 \frac{x}{(t_0+x)^2}\!\left[\frac{1}{2} + \frac{2\big(x - x_1(t_0)\big)^2}{\big(t_0+x_1(t_0)\big)(t_0+x)}\right]d\mu(x) > 0.
+\]
+Hence $\Psi$ has a unique zero $t_0(\lambda)\in(t_{\min}, t_{\max})$, and $J_\lambda$ is strictly unimodal with unique minimizer $s_0(\lambda) = (\sqrt{t_0+1}-\sqrt{t_0})^2\in(0,1)$.
+
+At $t_0$, define the two-atom primal weights
+\[
+  c_1 := \frac{(t_0+x_1)^2}{x_1}\int_0^1 \frac{x}{(t_0+x)^2}\,d\mu(x) > 0,
+  \qquad
+  c_0 := \frac{t_0^2}{x_1^2}\int_0^1 \frac{(x_1-x)^2}{(t_0+x)^2}\,d\mu(x) > 0.
+\]
+Because $\Psi(t_0)=0$, we have $c_0 = \frac{t_0^2}{x_1}\int_0^1 \frac{x_1-x}{(t_0+x)^2}\,d\mu$, and direct combination of numerators yields $c_0 + c_1 = \int_0^1 d\mu - \Psi(t_0) = \frac{2}{\pi}$. Furthermore, for every $t>0$ and $x\in(0,1)$ we have the exact rational kernel identity (formally certified in Lean as \code{diff_primal_negative_remainder_identity})
+\[
+  \frac{1}{t+x} - \frac{t_0^2(x_1-x)}{t x_1(t_0+x)^2} - \frac{(t_0+x_1)^2 x}{(t+x_1)x_1(t_0+x)^2}
+  = \frac{(t-t_0)^2}{t(t+x_1)^2}\!\left[\frac{x(x-x_1)}{(t_0+x)^2} - \frac{x(x-x_1)^2}{(t_0+x)^2(t+x)}\right].
+\]
+Integrating both sides against $d\mu(x)$ annihilates the first bracketed term via $\Psi(t_0)=0$ and yields the exact negative-remainder formula
+\begin{align}
+  H(t) := \frac{4s}{1-s^2}\,g_*(s)
+  &= \int_0^1 \frac{d\mu(x)}{t+x} - \frac{c_0}{t} - \frac{c_1}{t+x_1} \nonumber\\
+  &= -\frac{(t-t_0)^2}{t(t+x_1)^2}\int_0^1 \frac{x(x-x_1)^2}{(t_0+x)^2(t+x)}\,d\mu(x) \le 0
+  \qquad (\forall t>0),
+  \label{eq:H_neg_rem}
+\end{align}
+with equality on $(0,\infty)$ if and only if $t=t_0$ (where $g_*(s_0)=g_*'(s_0)=0$). Thus $g_*(s)\le 0$ for all $s\in[0,1)$, so $d\sigma_* = \frac{\pi}{2}(c_0\delta_0 + c_1\delta_{\theta_1})$ is admissible on $\D$ by Theorem~\ref{thm:structure}. Because $\operatorname{supp}(d\sigma_*)=\{0,x_1\}$ lies in the zero set of $F_{K,w\delta_{s_0}}$ and $g_*(s_0)=0$, complementary slackness yields $R^3\beta_4(\omega_*) + \lambda R\beta_2(\omega_*) = J_\lambda(s_0)$, proving exact strong duality. Moreover, both primal and dual optimizers are unique among all admissible measures: any optimal primal $d\sigma$ must satisfy $\int F_{K,w\delta_{s_0}}\,d\sigma = 0$ and $g(s_0)=0$, forcing $\operatorname{supp}(d\sigma)\subseteq\{0,x_1\}$ and hence uniquely fixing the two weights $(c_0,c_1)$ via $c_0+c_1=\frac{2}{\pi}$ and $g(s_0)=0$; conversely, any optimal dual $(K,d\nu)$ must satisfy $\int g_*(s)\,d\nu(s)=0$, so strict negativity $H(t)<0$ for $t\neq t_0$ forces $\operatorname{supp}(d\nu)\subseteq\{0,s_0\}$, while $F_{K,\nu}(0)=F_{K,\nu}(x_1)=0$ uniquely fixes $(K,w)$ up to the $s=0$ gauge shift $d\nu\mapsto d\nu + w_0\delta_0$, $K\mapsto K + \frac{1}{2}w_0$. Because the feasible primal set $\{d\sigma\in\mathcal{P}([0,1]) : \eqref{eq:poisson_dom}\}$ is weak-$*$ compact (each condition~\eqref{eq:poisson_dom} is weak-$*$ closed on $\mathcal{P}([0,1])$), $\Hdiff$ is compact and convex; by convex support-function theory, unique primal attainment implies that $M(\lambda)$ is $C^1$ on all of $\R$ (including at $\lambda=-4$, where $d\sigma=\delta_0$ is the unique maximizer and $M'(-4)=-\frac{16}{3\pi}$) with continuous derivative $M'(\lambda) = R\beta_2(\omega_*(\lambda)) = -RD(\lambda)$. Because $s\sim\frac{1}{4t}$ as $s\to 0^+$ ($t\to\infty$),~\eqref{eq:H_neg_rem} directly yields $RD(\lambda) = -g_*'(0) = -\lim_{t\to\infty} 4t^2 H(t) = 4\int_0^1 \frac{x(x-x_1)^2}{(t_0+x)^2}\,d\mu(x) > 0$ for every $\lambda>-4$, tending to $0^+$ as $\lambda\to+\infty$ ($t_0\to\infty$) and to $\frac{16}{3\pi}$ as $\lambda\to -4^+$. Moreover, $RD(\lambda)$ is \emph{strictly decreasing} and $C^1$ on $(-4,\infty)$: implicit differentiation of $\Psi(t_0(\lambda),\lambda)=0$ gives $t_0'(\lambda) = -\partial_\lambda\Psi / \partial_t\Psi > 0$ (since $\partial_\lambda x_1 = \frac{1}{8}$ gives $\partial_\lambda\Psi = -\frac{1}{8}\int_0^1 \frac{x}{(t_0+x)^2}\,d\mu < 0$ while $\partial_t\Psi = \Psi'(t_0) > 0$), and differentiating $RD(\lambda) = 4\int_0^1 \frac{x(x-x_1(t_0(\lambda),\lambda))^2}{(t_0(\lambda)+x)^2}\,d\mu(x)$ with respect to $\lambda$ kills the entire $\frac{dx_1}{d\lambda}$ term via $-8\frac{dx_1}{d\lambda}\Psi(t_0) = 0$ (accounting for both the implicit $\lambda$-dependence through $t_0(\lambda)$ and the explicit dependence in $x_1 = (\lambda+4-4t_0)/8$), yielding
+\[
+  \frac{d}{d\lambda}RD(\lambda) = -8\,t_0'(\lambda)\int_0^1 \frac{x(x-x_1)^2}{(t_0+x)^3}\,d\mu(x) < 0
+\]
+(equivalently, $\lambda = 8x_1+4t_0-4$ is uniquely determined by $\sigma_*$, so no two slopes share a primal maximizer). Hence $RD(\lambda)$ maps $(-4,\infty)$ diffeomorphically onto $(0,\frac{16}{3\pi})$. On the upper-right branch $\lambda>0$ approaching $(0,0)$, $y(\lambda) := R^3\beta_4(\omega_*(\lambda)) = M(\lambda) + \lambda RD(\lambda)$ satisfies $y'(\lambda) = \lambda RD'(\lambda) < 0$, so the boundary admits the local $C^1$ parametrization $(RD(y), y)$ near $(0,0)$ with slope $\frac{d(RD)}{dy} = \frac{RD'(\lambda)}{y'(\lambda)} = \frac{1}{\lambda} \to 0^+$ as $\lambda\to+\infty$, establishing a $C^1$ vertical tangent at $(0,0)$.
+
+\emph{Part 4 (Small-$D$ vertical tangent).} As $\lambda\to+\infty$, $t_0(\lambda) = \frac{\lambda+4-8x_1}{4}\to+\infty$. Writing the stationarity condition $\Psi(t_0)=0$ explicitly as
+\[
+  x_1(t_0) = \frac{\int_0^1 x^2 (t_0 + x)^{-2}\,d\mu(x)}{\int_0^1 x (t_0 + x)^{-2}\,d\mu(x)}
+  = \frac{\int_0^1 x^2\,d\mu(x)}{\int_0^1 x\,d\mu(x)} + O(t_0^{-1})
+  = \frac{4}{5} + O(t_0^{-1})
+\]
+directly yields $x_1(\lambda) = \frac{4}{5} + O(\lambda^{-1})$, while $t_0(\lambda) = \frac{\lambda}{4} - \frac{3}{5} + O(\lambda^{-1})$ and $s_0 = \frac{1}{4t_0} + O(t_0^{-2}) = \frac{1}{\lambda} + O(\lambda^{-2})$. Substituting $\frac{1}{t_0+x} = \frac{1}{t_0} - \frac{x}{t_0^2} + O(t_0^{-3})$ directly into the cancellation-free identity~\eqref{eq:J_stieltjes} and noting that $\int_0^1 x(x-x_1)^2\,d\mu = \frac{4}{\pi}\frac{105x_1^2-168x_1+72}{315}$ is stationary at $x_1=\frac{4}{5}$ (certified in Lean as \code{diff_pinch_quadratic_min}, with $5(105x_1^2-168x_1+72)=21(5x_1-4)^2+24\ge 24$, giving $I_0 := \frac{\pi}{2}\int_0^1 x(x-\frac{4}{5})^2\,d\mu = \frac{16}{525}$ and $I_1 := \frac{\pi}{2}\int_0^1 x^2(x-\frac{4}{5})^2\,d\mu = \frac{128}{7875} = \frac{8}{15}I_0$) yields the exact two-term asymptotic expansion
+\[
+  M(\lambda) = \frac{32}{\pi}\!\left(\frac{I_0}{t_0} - \frac{I_1}{t_0^2} + O(t_0^{-3})\right)
+  = \frac{C}{\lambda} + \frac{4C}{15\,\lambda^2} + O(\lambda^{-3}),
+  \qquad C := \frac{2048}{525\pi}.
+\]
+In particular, the positive second-order coefficient $+\frac{4C}{15} > 0$ proves analytically that $\lambda M(\lambda)$ approaches $C$ from above as $\lambda\to+\infty$ (so $R^3\beta_4^{\max}(RD)/\sqrt{RD}$ approaches $2\sqrt{C}$ from above as $RD\to 0^+$). For any $\delta>0$, there exists $\lambda_\delta>0$ such that $M(\lambda)\le (1+\delta)C/\lambda$ for all $\lambda\ge\lambda_\delta$; applying the thresholded Legendre pinching lemma (\code{legendre_sqrt_pinch} in Lean, valid whenever $\lambda_\delta^2\,RD \le (1+\delta)C$) to $R^3\beta_4 \le \lambda RD + M(\lambda)$ gives $\limsup_{RD\to 0^+} R^3\beta_4^{\max}(RD)/\sqrt{RD} \le 2\sqrt{C} = \frac{64}{5}\sqrt{\frac{2}{21\pi}}$. Conversely, because $M(\lambda)$ is convex and $C^1$ with $M'(\lambda) = -RD(\lambda)$, bounding $M'(\lambda)$ between its left and right difference quotients $[M(\lambda)-M((1-\eta)\lambda)]/(\eta\lambda)$ and $[M((1+\eta)\lambda)-M(\lambda)]/(\eta\lambda)$ (for any $\eta\in(0,1)$) and sending $\lambda\to\infty$ then $\eta\to 0^+$ yields $RD(\lambda) = -M'(\lambda) = \frac{C}{\lambda^2}(1+o(1))$, whence $R^3\beta_4(\lambda) = M(\lambda) + \lambda RD(\lambda) = \frac{2C}{\lambda}(1+o(1)) = 2\sqrt{C\,RD(\lambda)}(1+o(1))$, establishing the exact limit~\eqref{eq:diff_small_D}.
+\end{proof}
+
+\begin{remark}[Rational Gauss--Radau Quadrature Lineage and the $RD=0$ Vertical Facet]
+\label{rem:gauss_radau}
+The negative-remainder structure~\eqref{eq:H_neg_rem} connects to rational quadrature for Stieltjes functions~\cite{Gautschi:2001,LopezLagomasino:2008,Alahmadi:2022}. Introducing the modified positive measure $d\mu_{t_0}(x) := (t_0 + x)^{-2}\,d\mu(x)$ on $(0,1)$, the stationarity equation $\Psi(t_0)=0$ fixes the interior node $x_1 = (\int_0^1 x^2\,d\mu_{t_0})/(\int_0^1 x\,d\mu_{t_0})$ as the exact ratio of moments of $x\,d\mu_{t_0}$, while the primal weights $(c_0, c_1)$ define the unique two-node \emph{rational Gauss--Radau quadrature rule} for Stieltjes transforms of $d\mu$ with prescribed boundary node at $x=0$, prescribed double pole at $x=-t_0$ (matching value and derivative at $t=t_0$), and free interior node $x_1\in(0,1)$. While left rational Gauss--Radau error-sign control for Stieltjes functionals is established in~\cite{Alahmadi:2022}, its emergence here solves the full-disc diffusion extremal problem with zero duality gap across all $\lambda\in\R$ and points toward multi-node rational Gauss--Radau rules for higher-order slices $(R\beta_2, R^3\beta_4, R^5\beta_6)$. On the vertical facet $\{0\}\times[-\frac{64}{15\pi},0]$ of $\Hdiff$, points with vanishing diffusivity ($D=0$) and surviving quartic hydrodynamics ($R^3\beta_4 < 0$) are realized directly by our bottom-edge construction (Theorem~\ref{thm:diffusion}(2) at $\alpha=\frac{2}{3}$, and convex combinations with $\omega\equiv 0$), physically by non-normal relativistic kinetic theories~\cite{Gavassino:2026nn}, and also by symmetrizing HSSW's~\cite[Footnote~4]{Heller:2023jtd} branch $\omega_{\mathrm{raw}}(k)=4(1+i)\beta_4(i-1+\sqrt{1+ik^2}-i\sqrt{1+k^2})$ via $\frac{1}{2}(\omega_{\mathrm{raw}}(k)-\overline{\omega_{\mathrm{raw}}(\bar k)})$ (the raw formula breaks~\eqref{eq:hydro_series} at $O(k^6)$).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\lambda$ & Dual $M(\lambda)$ & Primal $R^3\beta_4+\lambda R\beta_2$ & $|\text{Dual}-\text{Primal}|$ & $R\beta_2$ & $R^3\beta_4$ & HSSW $R^3\beta_4^{\max}$ \\
+\midrule
+$-2.0$ & $2.6736440123$ & $2.6736440123$ & $<10^{-47}$ & $-1.06183$ & $0.54998$ & $0.55013$ \\
+$-1.0$ & $1.7663930967$ & $1.7663930967$ & $<10^{-47}$ & $-0.75681$ & $1.00958$ & $1.01480$ \\
+$0.0$  & $\mathbf{1.1463286822}$ & $\mathbf{1.1463286822}$ & $<10^{-47}$ & $-0.49284$ & $\mathbf{1.14633}$ & $1.18100$ (peak $1.18836$) \\
+$1.0$  & $0.7576031078$ & $0.7576031078$ & $<10^{-47}$ & $-0.29734$ & $1.05494$ & $1.16299$ \\
+$2.0$  & $0.5269706853$ & $0.5269706853$ & $<10^{-47}$ & $-0.17494$ & $0.87685$ & $1.09060$ \\
+$4.0$  & $0.3043482481$ & $0.3043482481$ & $<10^{-47}$ & $-0.06836$ & $0.57779$ & $0.98922$ \\
+$8.0$  & $0.1570881981$ & $0.1570881981$ & $<10^{-47}$ & $-0.01943$ & $0.31252$ & $0.93073$ \\
+$16.0$ & $0.0785078347$ & $0.0785078347$ & $<10^{-47}$ & $-0.00494$ & $0.15750$ & $0.91196$ \\
+\bottomrule
+\end{tabular}
+\caption{Primal--dual verification of the upper boundary of $\Hdiff$ via Theorem~\ref{thm:diffusion}, reproduced in 50-digit \texttt{decimal} arithmetic by \texttt{verify.py} Suite~1 (all encoded reference entries match; Suite~6 independently certifies $M(0) \le 1.1463286823$ in outward-rounded interval arithmetic). Every primal extremizer $\omega_*$ obeys $\ImPart\omega_*(k) - |\ImPart k| \le 0$ on $\D$ (attaining $0$ at $k=0$ and $k=\pm\sqrt{s_0}$), spot-checked numerically across $|k|\le 0.999$.}
+\label{tab:diff_cert}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_diffusion_hydrohedron.pdf}
+\caption{(a) The exact full-disc diffusion hydrohedron $\Hdiff$ compared with HSSW's single-circle bound~\eqref{eq:hssw_diff2} and physical models ($\mathcal{N}=4$ SYM shear, conformal RTA charge at $R=\pi/2$ and shear at its complex-$k$ radius $R=3/2$ with $\beta_4>0$, Maxwell--Cattaneo shear, and causal $3\times 3$ symmetric-hyperbolic diffusion). (b) Real-axis stability profile $\ImPart\omega(k)/R$ inside $|k|<R$: HSSW's unconditional max-$\beta_4$ saturator enters the unstable upper half-plane (peaking at $+0.0658$ at $k/R=0.894$), whereas our exact full-disc extremizer~\eqref{eq:diff_primal_ext} remains non-positive throughout $[0,R)$ with tangent contact at $k_0/R=\sqrt{s_0}\approx 0.821$.}
+\label{fig:diffusion}
+\end{figure}
+
+\section{Sound Attenuation Dual and the Stiff-Fluid Limit}
+\label{sec:sound}
+
+We now turn to damped sound (and boosted diffusive) modes~\eqref{eq:hydro_series} with fixed sound speed $\cs = \alpha_1 \in [0,1]$, seeking the sharp upper bound on sound attenuation $R\Gamma_s = -2R\beta_2$.
+
+\begin{theorem}[Exact Dual for Full-Disc Sound Attenuation and One-Atom Quartic Bound]
+\label{thm:sound_dual}
+For any $\cs\in[0,1]$, the sharp full-disc upper bound $D_s^{\max}(\cs) := \sup R(-\beta_2) = \frac{1}{2}R\Gamma_s^{\max}(\cs)$ satisfies the exact primal--dual characterization
+\begin{align}
+  D_s^{\max}(\cs) &= \frac{4}{3\pi} + \sup_{d\sigma\in\mathcal{P}([0,\pi/2])}\!\left\{ \frac{4}{\pi}\!\int_0^{\pi/2}\!(1-2\sin^2\theta)\,d\sigma \;\middle|\; \frac{4}{\pi}\!\int_0^{\pi/2}\!\sin\theta\,d\sigma\ge\cs,\; \text{\eqref{eq:poisson_dom}}\right\} \label{eq:sound_primal}\\
+  &= \frac{4}{3\pi} + \inf_{K\in\R,\,B\ge 0,\,d\nu\ge 0}\!\left\{ \frac{4}{\pi}K - \cs B - \int_0^1 \Phi(s)\,d\nu(s) \;\middle|\; S_{K,B,\nu}(u)\ge 0\;\;\forall u\in[0,1]\right\}, \label{eq:sound_dual}
+\end{align}
+where $S_{K,B,\nu}(u) := K - Bu - (1-2u^2) - \frac{1}{2}\int_0^1 \frac{1-s^2}{(1-s)^2+4su^2}\,d\nu(s)$. Moreover:
+\begin{enumerate}
+  \item \textbf{HSSW recovery ($d\nu=0$):} Setting $d\nu=0$, feasibility $S_{K,B,0}(u) = K - Bu - (1-2u^2)\ge 0$ on $u\in[0,1]$ requires $K\ge K_{\min}(B)$, where $K_{\min}(B) = 1 + B^2/8$ for $B\in[0,4]$ and $K_{\min}(B) = B - 1$ for $B\ge 4$. Because the linear branch $B\ge 4$ has slope $\frac{4}{\pi} - \cs > 0$ for $\cs\le 1$, the infimum over $B\ge 0$ is attained on the quadratic branch at $B = \pi\cs \le \pi < 4$, recovering HSSW's circle bound $D_s^{\max}(\cs)\le \frac{16}{3\pi} - \frac{\pi}{2}\cs^2$.
+  \item \textbf{Exact one-atom quartic bound:} For every $0 < u_1 < u_2 < 1$, setting $t = u_1 u_2$, $\sqrt{s_0}=\sqrt{t+1}-\sqrt{t}$, $B=4(u_1+u_2)$, $c_0 = 2(u_1^2+3u_1u_2+u_2^2)$, $K=1+c_0$, and $w = 4\frac{1-s_0}{1+s_0}(u_1+u_2)^2$ produces the exact quartic factorization
+  \begin{equation}
+    S_{K,B,w\delta_{s_0}}(u) = \frac{2(u - u_1)^2(u - u_2)^2}{t + u^2} \ge 0 \qquad (\forall u\in\R),
+    \label{eq:sound_quartic}
+  \end{equation}
+  yielding a valid closed-form upper bound $D_s^{\max}(\cs) \le \frac{4}{\pi}K + \frac{4}{3\pi} - \cs B - w\,\Phi(s_0)$ for every $\cs\in[0,1]$. Moreover, for every $\cs\in(0,1]$, choosing $u_2 = \frac{\pi}{4}\cs$ and sufficiently small $u_1>0$ strictly improves upon HSSW's~\eqref{eq:hssw_sound2}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Theorem~\ref{thm:structure}, $\alpha_1 = \frac{4}{\pi}\int_0^{\pi/2}\sin\theta\,d\rho(\theta)$ with $|d\rho|\le d\sigma$ and $d\rho(\{0\})=0$. For a given $d\sigma$, the supremum of $\alpha_1$ over admissible $d\rho$ is attained by $d\rho = \mathbf{1}_{(0,\pi/2]} d\sigma$, giving $\alpha_1\le \frac{4}{\pi}\int_0^{\pi/2}\sin\theta\,d\sigma(\theta)$ (since $\sin(0)=0$), and scaling $d\rho = \kappa\,\mathbf{1}_{(0,\pi/2]}d\sigma$ ($\kappa\in[0,1]$) realizes any $\cs$ below this maximum; this establishes~\eqref{eq:sound_primal}.
+
+To prove continuum strong duality~\eqref{eq:sound_dual} for every $\cs\in[0,1]$ (including the tight endpoint $\cs=1$; cf.\ semi-infinite linear programming duality~\cite{Goberna:1998}), let $X := \mathcal{P}([0,\pi/2])$ with the weak-$*$ topology (compact and convex by Banach--Alaoglu) and let $Y := \R_{\ge 0} \times \mathcal{M}_+^{\mathrm{fin}}([0,1))$ be the convex cone of pairs $(B, d\nu)$ where $d\nu = \sum_{j=1}^m w_j \delta_{s_j}$ is finitely supported on $[0,1)$. Define the biaffine Lagrangian
+\begin{align*}
+  L(\sigma; B, \nu) &:= \frac{4}{\pi}\int_0^{\pi/2}(1-2\sin^2\theta)\,d\sigma(\theta)
+  + B\!\left(\frac{4}{\pi}\int_0^{\pi/2}\sin\theta\,d\sigma(\theta) - \cs\right) \\
+  &\quad + \int_{[0,1)}\!\left(\frac{2}{\pi}\int_0^{\pi/2}P_s(2\theta)\,d\sigma(\theta) - \Phi(s)\right)d\nu(s).
+\end{align*}
+For every fixed $(B,\nu)\in Y$, the integrand in $\theta$ is continuous on $[0,\pi/2]$ (because $\nu$ has finite support inside $[0,1)$), so $\sigma\mapsto L(\sigma;B,\nu)$ is weak-$*$ continuous and affine on $X$; for every fixed $\sigma\in X$, $(B,\nu)\mapsto L(\sigma;B,\nu)$ is affine on the convex cone $Y$. By the Kneser--Fan minimax theorem~\cite{Kneser:1952,Fan:1953} (which requires no topology on $Y$; equivalently Sion's minimax theorem~\cite{Sion:1958} with the finest locally convex topology on the linear span of $Y$), $\sup_{\sigma\in X}\inf_{(B,\nu)\in Y} L = \inf_{(B,\nu)\in Y}\sup_{\sigma\in X} L$. Because $d\sigma(\theta)=\sin\theta\,d\theta$ is feasible for all $\cs\in[0,1]$ and any violation of $\frac{4}{\pi}\int\sin\theta\,d\sigma\ge\cs$ or of~\eqref{eq:poisson_dom} at a point $s_0\in[0,1)$ drives $\inf_Y L = -\infty$, the left-hand side equals $D_s^{\max}(\cs) - \frac{4}{3\pi}$. On the right-hand side, $\sup_{\sigma\in X}\frac{4}{\pi}\int[(1-2\sin^2\theta)+B\sin\theta+\frac{1}{2}\int P_s(2\theta)\,d\nu]\,d\sigma = \frac{4}{\pi}\inf\{K\in\R : S_{K,B,\nu}(u)\ge 0\;\forall u\in[0,1]\}$, establishing~\eqref{eq:sound_dual} with equality (note that for any feasible non-negative Borel measure $d\nu$ on $[0,1)$, evaluating $S_{K,B,\nu}(0)\ge 0$ forces $\int_{[0,1)}\frac{1+s}{1-s}\,d\nu(s)\le 2(K-1)<\infty$, justifying Tonelli's theorem in weak duality so the infimum over finitely supported measures coincides with that over all non-negative Borel measures).
+
+For Part~1, on $u\in[0,1]$ the concave quadratic $1 + Bu - 2u^2$ attains its maximum at $u_* = \min(B/4, 1)$, giving $K_{\min}(B) = 1 + B^2/8$ for $B\in[0,4]$ and $K_{\min}(B) = B - 1$ for $B\ge 4$; minimizing $\frac{4}{\pi}K_{\min}(B) - \cs B$ over $B\ge 0$ yields $B = \pi\cs \le \pi < 4$ and $D_s^{\max}(\cs) \le \frac{16}{3\pi} - \frac{\pi}{2}\cs^2$. For Part~2, expanding $(t+u^2)(2u^2-Bu+c_0) - A$ with $A = \frac{1-s_0^2}{8s_0}w = 2t(u_1+u_2)^2$ verifies~\eqref{eq:sound_quartic} identically (certified in Lean as \code{sound_quartic_factor_identity} and \code{sound_dual_slack_nonneg}). To prove strict sharpening below HSSW for every $\cs\in(0,1]$, fix $u_2 = \frac{\pi}{4}\cs\in(0,\frac{\pi}{4}]$ and send $u_1\to 0^+$ (so $t=u_1u_2\to 0^+$). Using $w\,\Phi(s_0) = 4t(u_1+u_2)^2\int_0^1\frac{dx}{\pi(t+x)\sqrt{1-x}} = \frac{4}{\pi}u_1 u_2^3\ln\frac{4}{u_1 u_2} + O(u_1^2\ln\frac{1}{u_1})$, the 1-atom objective satisfies
+\[
+  D_{\mathrm{1\text{-}atom}}(u_1,u_2) - \left(\frac{16}{3\pi} - \frac{\pi}{2}\cs^2\right)
+  = \frac{4}{\pi}u_1 u_2\left(2 - u_2^2\ln\frac{4}{u_1 u_2}\right) + O\!\left(u_1^2\ln\frac{1}{u_1}\right) < 0
+\]
+for every fixed $\cs\in(0,1]$ and all sufficiently small $u_1>0$ (with fixed-$\cs$ leading-order sign-change scale $u_1 \sim \frac{4}{u_2}e^{-2/u_2^2}$ for this one-parameter trial family), proving strict tightening below HSSW for every $\cs\in(0,1]$ and illustrating the non-perturbative $\exp(-32/(\pi^2\cs^2))$ small-$\cs$ scale of the 1-atom separation in Table~\ref{tab:sound_cert} (proving a jointly uniform small-$\cs$ asymptotic for the optimal 1-atom or multi-atom gap remains open).
+\end{proof}
+
+\subsection{Stieltjes Reformulation, Global Stiff-Fluid Bound, and Certified Brackets}
+
+In~\eqref{eq:sound_dual}, note first that removing any atom $w_0\delta_0$ at $s=0$ shifts $K\mapsto K-\frac{1}{2}w_0$ (equivalently, adding $+w_0\delta_0$ shifts $K\mapsto K+\frac{1}{2}w_0$) while leaving both $S_{K,B,\nu}$ and the dual objective invariant (since $P_0(2\theta)\equiv 1$ and $\Phi(0)=\frac{2}{\pi}$), so we may set $d\nu(\{0\})=0$ without loss of generality. Evaluating $S_{K,B,\nu}(0)\ge 0$ yields the non-negative residual
+\[
+  r_0 := \frac{\pi}{2}\!\left(K - 1 - \frac{1}{2}\int_{(0,1)}\frac{1+s}{1-s}\,d\nu(s)\right) \ge 0.
+\]
+Changing variable on $s\in(0,1)$ to $v = \frac{1-s}{2\sqrt{s}}\in(0,\infty)$ (so $\sqrt{s} = \sqrt{v^2+1}-v$ and $\frac{1-s^2}{(1-s)^2+4su^2} = \frac{1+s}{1-s}\frac{v^2}{v^2+u^2}$), define the finite positive Borel measure $d\eta\in\mathcal{M}_+([0,\infty))$ on the half-line $[0,\infty)$ by $d\eta(v) := \frac{\pi}{4}\frac{1+s}{1-s}\,d\nu(s)$ on $(0,\infty)$ together with the boundary atom $d\eta(\{0\}) := r_0 \ge 0$. Then $K = 1 + \frac{2}{\pi}\int_{[0,\infty)} d\eta(v)$, and using $1 - \frac{v^2}{v^2+u^2} = \frac{u^2}{v^2+u^2}$ (which extends continuously to $1$ at $v=0$, so the divided kernel $u/(v^2+u^2)$ equals $1/u$ at $v=0$), the slack condition $S_{K,B,\nu}(u)\ge 0$ on $(0,1]$ and the objective transform identically into
+\begin{align}
+  D_s^{\max}(1 - \varepsilon) &= \inf_{B\ge 0}\big(\varepsilon B + \Delta(B)\big), \nonumber\\
+  \Delta(B) &:= \inf_{d\eta \in \mathcal{M}_+([0,\infty))}\bigg\{ \frac{16}{3\pi} - B + \int_{[0,\infty)} g(v)\,d\eta(v) \nonumber\\
+  &\hspace{7.5em}\;\bigg|\; \frac{2}{\pi}\int_{[0,\infty)} \frac{u}{v^2+u^2}\,d\eta(v) + 2u \ge B\;\;\forall u\in(0,1]\bigg\},
+  \label{eq:Delta_B}
+\end{align}
+where $\mathcal{M}_+([0,\infty))$ denotes finite positive Borel measures on $[0,\infty)$ and the dual cost density $g(v) := \frac{8}{\pi^2} - \frac{4}{\pi}\frac{1-s}{1+s}\Phi(s)$ (with $g(0)=\frac{8}{\pi^2}$, matching the exact coefficient $\frac{8}{\pi^2}r_0$ of the $v=0$ atom) admits the Stieltjes representation
+\begin{equation}
+  g(v) = \frac{8}{\pi^2}\int_0^{\pi/2}\frac{\sin^3\theta}{v^2 + \sin^2\theta}\,d\theta > 0,
+  \qquad
+  \int_0^\infty g(v)\,dv = 1.
+  \label{eq:g_stieltjes}
+\end{equation}
+
+\begin{theorem}[Global Non-Asymptotic Stiff-Fluid Bound and Exact Linear Lower Bounds]
+\label{thm:stiff_global}
+For every $\cs\in[0,1]$, writing $\varepsilon = 1-\cs$:
+\begin{enumerate}
+  \item \textbf{Global analytic upper bound:} Setting $d\eta(v) = B\,\mathbf{1}_{[0,B/\pi]}(v)\,dv$ in~\eqref{eq:Delta_B} proves the non-asymptotic inequality $\Delta(B) \le \frac{64\pi}{45 B^2}$ for all $B>0$, and hence
+  \begin{equation}
+    R\,\Gamma_s^{\max}(\cs) = 2 D_s^{\max}(\cs) \le 2\left(\frac{48\pi}{5}\right)^{1/3}(1 - \cs)^{2/3} \approx 6.2254\,(1-\cs)^{2/3}
+    \qquad (\forall \cs\in[0,1]).
+    \label{eq:global_23}
+  \end{equation}
+  While qualitative continuity $\lim_{\cs\to 1^-} R\Gamma_s^{\max}(\cs) = 0$ already follows from weak-$*$ compactness of $\mathcal{P}([0,\pi/2])$ and uniqueness of the stiff-fluid measure $d\sigma=\sin\theta\,d\theta$ at $\cs=1$,~\eqref{eq:global_23} supplies an explicit global quantitative $(1-\cs)^{2/3}$ modulus across all $\cs\in[0,1]$ (strictly improving upon HSSW's~\eqref{eq:hssw_sound2} for $\cs\gtrsim 0.988$).
+  \item \textbf{Explicit primal lower bounds:} The feasible convex-combination measure $d\sigma_\varepsilon = (1-\varepsilon)\sin\theta\,d\theta + \varepsilon\delta_0$ yields $R\Gamma_s^{\max}(1-\varepsilon)\ge \frac{32}{3\pi}\varepsilon$ for all $\varepsilon\in[0,1]$. The feasible cut-edge measure $d\sigma_\delta = \mathbf{1}_{[0,\frac{\pi}{2}-\delta]}\sin\theta\,d\theta + \sin\delta\,\delta_{\frac{\pi}{2}-\delta}$ yields $R\Gamma_s^{\max}(1-\varepsilon) \ge 8\varepsilon - O(\varepsilon^{5/3})$ as $\varepsilon\to 0^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $d\eta(v) = B\,\mathbf{1}_{[0,V]}(v)\,dv$ with $V = B/\pi$, feasibility in~\eqref{eq:Delta_B} holds for all $u>0$ because
+\[
+  \frac{2B}{\pi}\int_0^V \frac{u}{v^2+u^2}\,dv + 2u = B + 2u - \frac{2B}{\pi}\arctan\!\left(\frac{u}{V}\right) \ge B + 2u - \frac{2B}{\pi}\cdot\frac{u}{V} = B,
+\]
+using $\arctan y \le y$ for $y\ge 0$. Integrating~\eqref{eq:g_stieltjes} over $v\in[V,\infty)$ and applying the elementary bound $\arctan y \ge y - y^3/3$ (valid for all $y\ge 0$ since $(y - y^3/3 - \arctan y)' = -y^4/(1+y^2) \le 0$) gives
+\[
+  \int_V^\infty g(v)\,dv
+  = \frac{8}{\pi^2}\int_0^{\pi/2}\sin^2\theta\,\arctan\!\left(\frac{\sin\theta}{V}\right)d\theta
+  \ge \frac{8}{\pi^2}\int_0^{\pi/2}\left(\frac{\sin^3\theta}{V} - \frac{\sin^5\theta}{3V^3}\right)d\theta
+  = \frac{16}{3\pi^2 V} - \frac{64}{45\pi^2 V^3}.
+\]
+Substituting $V = B/\pi$ and using $\int_0^\infty g(v)\,dv = 1$ yields
+\[
+  \Delta(B) \le \frac{16}{3\pi} - B\int_{B/\pi}^\infty g(v)\,dv \le \frac{16}{3\pi} - \left(\frac{16}{3\pi} - \frac{64\pi}{45 B^2}\right) = \frac{64\pi}{45 B^2}
+  \qquad (\forall B>0).
+\]
+For $\varepsilon>0$, minimizing $\varepsilon B + \frac{64\pi}{45 B^2}$ at $B = (\frac{128\pi}{45\varepsilon})^{1/3}$ gives $D_s^{\max}(1-\varepsilon)\le 3(\frac{16\pi}{45})^{1/3}\varepsilon^{2/3} = (\frac{48\pi}{5})^{1/3}\varepsilon^{2/3}$; for $\varepsilon=0$, sending $B\to\infty$ gives $D_s^{\max}(1)\le 0$, proving~\eqref{eq:global_23}.
+
+For Part 2, $P_s(0) = \frac{1+s}{1-s}\ge 1\ge \frac{\pi}{2}\Phi(s)$ gives immediate feasibility of $d\sigma_\varepsilon = (1-\varepsilon)\sin\theta\,d\theta+\varepsilon\delta_0$ (\code{convex_combo_poisson_dom} in Lean), with $c_s = 1-\varepsilon$ and $R(-\beta_2)=\frac{16}{3\pi}\varepsilon$. For $d\sigma_\delta$, monotonicity of $P_s(2\theta)$ in $\theta$ (\code{poisson_kernel_antitone} in Lean) guarantees~\eqref{eq:poisson_dom} for all $\delta\in(0,\pi/2)$, while direct integration gives the exact closed-form identities $\varepsilon = \frac{4}{\pi}\big(\frac{\delta}{2}-\frac{\sin 2\delta}{4}\big) = \frac{4}{3\pi}\delta^3 + O(\delta^5)$ and $R(-\beta_2) = \frac{16}{3\pi}\sin^3\delta = \frac{16}{3\pi}\delta^3 + O(\delta^5)$, giving ratio $4$ (hence $R\Gamma_s \ge 8\varepsilon - O(\varepsilon^{5/3})$).
+\end{proof}
+
+\paragraph{Continuum-Certified Two-Sided Brackets via Directed-Rounding Monotonicity Enclosures.}
+To eliminate discretization and floating-point rounding uncertainty in Table~\ref{tab:sound_cert}, we construct explicit finite-atom dual certificates $(B, r_0, \{(v_j, r_j)\}_{j=1}^m)$ ($r_0 > 0$, with $m$ positive-$v$ atoms) and explicit finite-atom primal measures $d\sigma = \sum_{i=0}^n p_i \delta_{\theta_i}$ ($p_0 = 1 - \sum_{i=1}^n p_i > 0$ normalized exactly in rational arithmetic) and certify their \emph{continuum} feasibility in 50-digit outward-rounded interval arithmetic (\code{verify.py} Suite~6):
+\begin{itemize}
+  \item \textbf{Dual continuum upper bound:} Multiplying the constraint of~\eqref{eq:Delta_B} by $u\in[0,1]$ yields $S(u) = \frac{2}{\pi}r_0 + \frac{2}{\pi}\sum_{j=1}^m r_j \frac{u^2}{v_j^2+u^2} + 2u^2 - Bu \ge 0$. Because every term $\frac{u^2}{v_j^2+u^2}$ and $2u^2$ is strictly increasing in $u$ while $-Bu$ is strictly decreasing, on any subinterval $[u_L,u_R]\subset[0,1]$ we have the exact lower enclosure
+  \[
+    \inf_{u\in[u_L,u_R]} S(u) \ge \frac{2}{\pi}r_0 + \frac{2}{\pi}\sum_{j=1}^m r_j \frac{u_L^2}{v_j^2+u_L^2} + 2u_L^2 - Bu_R.
+  \]
+  Archiving the finite-atom witnesses in \code{certs/sound_continuum_certificates.json} and regenerating and verifying a gapless partition covering $[0,1]$ in 50-digit directed rounding (\code{verify.py} Suite~6, enforcing canonical target-speed binding) yields certified continuum upper bounds at $\cs\in\{0.95, 0.99, 0.999\}$ (with $m=4,6,8$ positive-$v$ atoms in addition to $r_0>0$; an archival 2-atom witness at $\cs=0.90$ giving $0.798458$ is also verified alongside the tighter 1-atom quartic bound $0.798451$ reported in Table~\ref{tab:sound_cert}).
+  \item \textbf{Primal continuum lower bound:} Writing~\eqref{eq:poisson_dom} in $t = \frac{(1-s)^2}{4s}\in(0,\infty)$ requires $\sum_{i=0}^n \frac{p_i}{t+x_i} \ge \frac{1}{2}\int_0^1 \frac{dx}{(t+x)\sqrt{1-x}} = \frac{\ln((\sqrt{1+t}+1)^2/t)}{2\sqrt{1+t}} =: \mathcal{R}(t)$. Because $(\sqrt{1+t}+1)^2 \le 4+2t$, we have $\mathcal{R}(t)\le \frac{1}{2}\ln(\frac{4}{t}+2)$ for all $t>0$; since $t\mapsto \frac{t}{2}\ln(\frac{4}{t}+2)$ is strictly increasing on $(0,\infty)$ (with $u=\frac{2}{t}>0$, its derivative is $\frac{1}{2}\ln 2 + \frac{1}{2}[\ln(1+u)-\frac{u}{1+u}] > \frac{1}{2}\ln 2 > 0$), checking $\frac{t_{\min}}{2}\ln(\frac{4}{t_{\min}}+2) \le p_0$ certifies $(0, t_{\min}]$ analytically. Because $\frac{1}{t+x} \le \frac{1}{t} - \frac{x}{t^2} + \frac{x^2}{t^3}$ for all $t>0, x\ge 0$, we have $\mathcal{R}(t)\le \frac{1}{t}-\frac{2}{3t^2}+\frac{8}{15t^3}$, certifying $[t_{\max},\infty)$ analytically whenever $\sum p_i x_i < \frac{2}{3}$ and $t_{\max} \ge \frac{8/15}{\frac{2}{3}-\sum p_i x_i}$ (relying on exact unit mass $\sum p_i = 1$). On $[t_{\min}, t_{\max}]$ both sides are strictly decreasing, so verifying $\sum \frac{p_i}{t_R+x_i} \ge \mathcal{R}(t_L)$ on a gapless partition in 50-digit outward rounding certifies~\eqref{eq:poisson_dom} on all of $(0,\infty)$.
+\end{itemize}
+
+\begin{conjecture}[Sharp Logarithmic Stiff-Fluid Sound Attenuation Law]
+\label{conj:log_law}
+In the Stieltjes dual~\eqref{eq:Delta_B}, there exists a constant $C_0 > 0$ such that
+\[
+  \Delta(B) = C_0\,B\,e^{-\frac{\pi}{2}B}\big(1 + o(1)\big) \qquad (B\to\infty).
+\]
+Under Legendre duality~\eqref{eq:Delta_B}, this implies the sharp stiff-fluid attenuation asymptotic
+\begin{equation}
+  R\,\Gamma_s^{\max}(\cs) = \frac{4}{\pi}\,(1-\cs)\ln\!\left(\frac{1}{1-\cs}\right) + \frac{4}{\pi}\,(1-\cs)\ln\ln\!\left(\frac{1}{1-\cs}\right) + O(1-\cs)
+  \qquad (\cs\to 1^-).
+\end{equation}
+\end{conjecture}
+
+\begin{remark}[Exploratory LP Evidence and Open Problems]
+\label{rem:conj_evidence}
+Discretized solves of the bounded-kernel reformulation of~\eqref{eq:Delta_B} (obtained on $v>0$ via $d\tilde\eta(v) := v^{-1}\,d\eta(v)$ with cost density $v\,g(v)$ and bounded kernel $\frac{2}{\pi}\frac{uv}{v^2+u^2}\in(0,\frac{1}{\pi}]$, retaining $r_0=d\eta(\{0\})$ explicitly; reproduced by \code{scripts/reproduce_lp_and_figures.py}) exhibit discrete-atom cascades consistent with Conjecture~\ref{conj:log_law} and an exploratory prefactor estimate $C_0 \approx 3.75$. On the archived $1049\times 749$ distinct $(v,u)$ grid ($1050$ variables including $r_0$) at $10^{-9}$ HiGHS primal/dual feasibility tolerances, $\Delta(B)/(B e^{-\frac{\pi}{2}B})$ stays in $[3.746, 3.756]$ across $B\in[4,9]$ (specifically $3.7469$--$3.7549$, with $\Delta(9) = 2.445\times 10^{-5}$ and ratio $3.7480$), while the discrete logarithmic slope $-\Delta\ln\Delta(B)/\Delta B$ tracks $\frac{\pi}{2}-\frac{1}{B}$ to within $\sim 10^{-3}$. Doubling to a $2099\times 1499$ grid at $10^{-9}$ tolerances yields $[3.747, 3.755]$, whereas default $10^{-7}$ tolerances drift down to $3.7428$ at $B=9$ inside $[3.742, 3.756]$, illustrating solver-tolerance sensitivity. Proving the exponential bound $\Delta(B)\le C_{\mathrm{up}}B e^{-\frac{\pi}{2}B}$, constructing a matching primal lower bound, and determining the limiting prefactor $C_0$ remain open analytic problems.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\cs$ & Primal LB & LP Est. & Dual UB & Certificate & HSSW~\eqref{eq:hssw_sound2} & Cert.\ Tightening \\
+\midrule
+$0.0000$ & $\frac{32}{3\pi}$ & $3.395305$ & $\frac{32}{3\pi}$ & Exact & $3.395305$ & $0.00\%$ \\
+$0.5000$ & $2.609821$ & $2.609887$ & $2.609906$ & 1-atom quartic & $2.609907$ & $\ge 5.16\!\times\!10^{-5}\%$ \\
+$1/\sqrt{3}$ & $2.347944$ & $2.348050$ & $2.348062$ & 1-atom quartic & $2.348108$ & $\ge 0.00196\%$ \\
+$0.7000$ & $1.854165$ & $1.854317$ & $1.854327$ & 1-atom quartic & $1.855925$ & $\ge 0.086\%$ \\
+$0.8000$ & $1.373323$ & $1.373540$ & $1.373550$ & 1-atom quartic & $1.384686$ & $\ge 0.804\%$ \\
+$0.9000$ & $0.798125$ & $0.798437$ & $\mathbf{0.798451}$ & 1-atom quartic & $0.850615$ & $\ge \mathbf{6.13\%}$ \\
+$0.9500$ & $0.452098$ & $0.452941$ & $\mathbf{0.452960}$ & $4$-atom cont. & $0.560018$ & $\ge \mathbf{19.11\%}$ \\
+$0.9900$ & $0.113216$ & $0.114551$ & $\mathbf{0.114578}$ & $6$-atom cont. & $0.316230$ & $\ge \mathbf{63.76\%}$ \\
+$0.9990$ & $0.013733$ & $0.014748$ & $\mathbf{0.014759}$ & $8$-atom cont. & $0.259993$ & $\ge \mathbf{94.32\%}$ \\
+$1.0000$ & $0$ & $0$ & $\mathbf{0}$ & Thm.~\ref{thm:stiff_global} & $0.253713$ & $\mathbf{100\%}$ \\
+\bottomrule
+\end{tabular}
+\caption{Outward-rounded continuum-certified two-sided brackets $[R\Gamma_s^{\mathrm{LB}}, R\Gamma_s^{\mathrm{UB}}]$ for $R\Gamma_s^{\max}(\cs) = 2D_s^{\max}(\cs)$ (Primal LB rounded down, Dual UB rounded up, and conservative $\ge$ tightening computed from the unrounded 50-digit dual objective against exact HSSW~\eqref{eq:hssw_sound2}, enforced in \texttt{verify.py} Suite~6), alongside discretized LP values on a $1498\times 439$ bounded-kernel $(v,u)$ grid and HSSW~\eqref{eq:hssw_sound2}. By monotonicity of $D_s^{\max}(\cs)$, these discrete upper bounds also cover every intermediate speed. For $\cs\le 0.90$, Dual UB is the 1-atom quartic bound of Theorem~\ref{thm:sound_dual}; for $\cs\in\{0.95, 0.99, 0.999\}$, Dual UB uses $m=4,6,8$ positive-$v$ atoms plus $r_0>0$. At moderate speeds ($\cs\le 1/\sqrt{3}$), discretization error makes the coarse LP column inaccurate relative to the tiny full-disc separation; only the certified intervals are authoritative.}
+\label{tab:sound_cert}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_sound_hydrohedron.pdf}
+\caption{(a) Full-disc sound attenuation bound $R\Gamma_s^{\max}(\cs)$ (LP) compared with HSSW's circle bound $\frac{32}{3\pi}-\pi\cs^2$, the global analytic bound $2(\frac{48\pi}{5})^{1/3}(1-\cs)^{2/3}$ (Theorem~\ref{thm:stiff_global}), and benchmark models ($\mathcal{N}=4$ SYM, conformal RTA at its continued Taylor radius $R=0.7410$, conformal MIS, conformal BDNK $(8,8)$, and boosted Maxwell--Cattaneo $R\Gamma_s=1-v^2$). (b) Full-disc third-order sound dispersion cross-section $(\cs, R^2\alpha_3)$ (LP) versus HSSW~\cite{Heller:2023jtd}, showing smooth pinching to $R^2\alpha_3=0$ as $\cs\to 1^-$ together with the two conformal benchmark markers ($\mathcal{N}=4$ SYM sound at $R^2\alpha_3 = \frac{3-2\ln 2}{3\sqrt{3}}\approx 0.3106$ and conformal BDNK $(8,8)$ sound at $R^2\alpha_3 = -\frac{\sqrt{3}}{384}\approx -0.0045$).}
+\label{fig:sound}
+\end{figure}
+
+\section{Third-Order Sound Dispersion and Physical Benchmarks}
+\label{sec:benchmarks}
+
+\subsection{Full-Disc \texorpdfstring{$(\cs, R^2\alpha_3)$}{(c\_s, R\textasciicircum 2 alpha\_3)} Cross-Section}
+
+Across $\cs\in[0,1]$, the full-disc third-order sound dispersion interval $R^2\alpha_3\in[\alpha_3^{\min}(\cs), \alpha_3^{\max}(\cs)]$ lies inside HSSW's piecewise cross-section~\cite[Section~4, Eqs.~(15)--(16)]{Heller:2023jtd}. We first prove the exact contact and strict-tightening structure of the lower boundary analytically.
+
+\begin{proposition}[Lower-Boundary Contact and Strict Tightening]
+\label{prop:a3_lower}
+Let $\alpha_3^{\min,\mathrm{HSSW}}(\cs)$ denote the lower boundary of HSSW's circle $(\cs, R^2\alpha_3)$ cross-section~\cite[Eqs.~(15)--(16)]{Heller:2023jtd}. Then:
+\begin{enumerate}
+  \item At $\cs = \frac{8}{3\pi}\approx 0.848826$, the full-disc lower boundary touches HSSW's lower boundary \emph{exactly}: $\alpha_3^{\min}(\frac{8}{3\pi}) = \alpha_3^{\min,\mathrm{HSSW}}(\frac{8}{3\pi}) = -\frac{8}{3\pi}$.
+  \item For every other speed $\cs\in[0,1]\setminus\{\frac{8}{3\pi}\}$, the full-disc lower boundary \emph{strictly} exceeds HSSW's lower boundary: $\alpha_3^{\min}(\cs) > \alpha_3^{\min,\mathrm{HSSW}}(\cs)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), the feasible bottom-edge measure $d\sigma = \frac{1}{3}\delta_0 + \frac{2}{3}\delta_{\pi/2}$ paired with $d\rho = \frac{2}{3}\delta_{\pi/2}$ obeys~\eqref{eq:poisson_dom} by Theorem~\ref{thm:diffusion}(2) (at $\alpha=\frac{2}{3}$) and gives $\cs = \frac{8}{3\pi}$ and $R^2\alpha_3 = -\frac{8}{3\pi}$ (checked in exact rational arithmetic in \code{verify.py} Suite~6).
+
+For (2), first consider $\cs\in[0,\frac{4}{3\pi})$: attaining HSSW's flat lower bound $-\frac{4}{\pi}$ forces $|\sin(3\theta)|=1$ on $\operatorname{supp}(d\sigma)$, i.e.\ $\operatorname{supp}(d\sigma)\subseteq\{\pi/6,\pi/2\}$, which is bounded away from $0$. Next consider $\cs\in[\frac{4}{3\pi},1]$: writing $x=\pm\sin\theta\in[-1,1]$, the non-negative cubic dual slack $4(1-x)(x-x_0)^2\ge 0$ on $[-1,1]$ (with $x_0\in[-\frac{1}{2}, \frac{3\pi-8}{12-3\pi}]$) uniquely pins HSSW's $\beta_2=0, m=3$ lower-boundary saturator to $d\sigma = (1-w)\delta_{\theta_0}+w\delta_{\pi/2}$ with $u=\sin\theta_0=|x_0|$, $w=(\frac{2}{3}-u^2)/(1-u^2)$, and $d\rho = \operatorname{sgn}(x_0)(1-w)\delta_{\theta_0}+w\delta_{\pi/2}$, giving $\cs = \frac{4}{\pi}\frac{2+3x_0}{3(1+x_0)}$. Whenever $x_0\neq 0$ (i.e.\ $\cs\neq\frac{8}{3\pi}$), $\operatorname{supp}(d\sigma)$ is again bounded away from $0$. By Proposition~\ref{prop:hssw_instab} and weak-$*$ compactness of the full-disc feasible set in Theorem~\ref{thm:structure}, every circle-only saturator for $\cs\neq\frac{8}{3\pi}$ violates real-axis Poisson domination, forcing $\alpha_3^{\min}(\cs) > \alpha_3^{\min,\mathrm{HSSW}}(\cs)$.
+\end{proof}
+
+Near the exact contact point $\cs=\frac{8}{3\pi}$, the interior violation is non-perturbatively small (e.g.\ $\max g \approx 5.75\times 10^{-16}$ at $u=0.1$, $\cs\approx 0.887$), well below the discretization error of our $320\times 320$ LP grid. Splitting $d\rho = d\rho_+ - d\rho_-$ with $d\rho_\pm\ge 0$, $d\rho_\pm(\{0\})=0$, and $d\rho_+ + d\rho_- \le d\sigma$, Theorem~\ref{thm:structure} yields a direct linear program (solved on a $320\times 320$ clustered $(u,s)$ grid with $R\beta_2 \le 0$ enforced explicitly; reproduced by \code{scripts/reproduce_lp_and_figures.py}) for the cross-section in Fig.~\ref{fig:sound}b. In the relativistic stiff-fluid regime, this discretized LP cross-section shows substantial sharpening:
+\begin{itemize}
+  \item At $\cs=0.90$: $R^2\alpha_3^{\max}$ tightens from $0.9013$ (HSSW) to $0.8230$ ($-8.7\%$).
+  \item At $\cs=0.95$: $R^2\alpha_3^{\max}$ tightens from $0.7345$ to $0.5557$ ($-24.3\%$).
+  \item At $\cs=0.99$: $R^2\alpha_3^{\max}$ tightens from $0.5759$ to $0.1893$ ($3.04\times$ tighter), while $R^2\alpha_3^{\min}$ tightens from $-0.1438$ to $-0.1282$.
+  \item At $\cs=0.999$: $R^2\alpha_3^{\max}$ tightens from $0.5370$ to $0.0329$ ($16.3\times$ tighter) and $R^2\alpha_3^{\min}$ from $-0.0694$ to $-0.0209$ ($3.3\times$ tighter), smoothly pinching to $R^2\alpha_3 = 0$ at $\cs=1$.
+\end{itemize}
+
+\subsection{Physical Benchmarks and Local-Disc vs.\ Global-Causality Scope}
+
+Table~\ref{tab:benchmarks} compares the certified bounds of Theorems~\ref{thm:diffusion}--\ref{thm:stiff_global} and Table~\ref{tab:sound_cert} against six microscopic and hydrodynamic model families, using primary-source dispersion coefficients and carefully distinguishing physical-sheet pole domains from analytically continued Taylor convergence radii:
+\begin{itemize}
+  \item \textbf{Holographic $\mathcal{N}=4$ SYM~\cite{Grozdanov:2019uhi}:} Exact shear expansion $\mathfrak{w} = -\frac{i}{2}\mathfrak{q}^2 - \frac{i(1-\ln 2)}{4}\mathfrak{q}^4 + \dots$ ($|\mathfrak{q}_c^{\mathrm{shear}}|\approx 1.49131$) and sound expansion $\mathfrak{w} = \pm\frac{1}{\sqrt{3}}\mathfrak{q} - \frac{i}{3}\mathfrak{q}^2 \pm \frac{3-2\ln 2}{6\sqrt{3}}\mathfrak{q}^3 + \dots$ ($|\mathfrak{q}_c^{\mathrm{sound}}|=\sqrt{2}$, $R^2\alpha_3 = \frac{3-2\ln 2}{3\sqrt{3}}\approx 0.3106$).
+  \item \textbf{Conformal RTA kinetic theory~\cite{Romatschke:2015gic,Heller:2020uuy}:} Exact charge diffusion $\omega(k) = i(k\cot k - 1)$~\cite{Romatschke:2015gic}, whose physical-sheet complex-$k$ cut radius $R=\pi/2$ follows directly from the closest complex solution to $\cot k\in i[-1,1]$ (the meromorphic analytic continuation has pole radius $R=\pi$ and also lies strictly inside $\Hdiff$ at $(-1.0472,-0.6890)$); exact shear mode with \emph{positive} fourth-order coefficient $\beta_2 = -\frac{1}{5}$, $\beta_4 = +\frac{1}{175} > 0$, and complex-$k$ convergence radius $R = \frac{3}{2}$~\cite{Heller:2020uuy} (imaginary-axis cut collision $k = \pm\frac{3}{2}i$, $\omega=\frac{i}{2}$, inside the real-$k$ cut threshold $\frac{3\pi}{4}$~\cite{Romatschke:2015gic}); and exact sound mode $\cs = 1/\sqrt{3}$, $\beta_2 = -\frac{2}{15}$, evaluated as a \emph{coefficient-level check at the analytically continued Taylor convergence radius} $R = |k_{c,1}| \approx 0.74104$~\cite[Fig.~9 and Eqs.~(30)--(35)]{Heller:2020uuy} (nearest branch point $k_{c,1} = \pm 0.0102873 + 0.7409673i$ on non-principal logarithmic sheets accumulating at $k=\frac{3}{4}i$, well inside the real-$k$ cut threshold $4.53139$~\cite{Romatschke:2015gic}). Importantly, as shown in~\cite[Fig.~9 and Eqs.~(30)--(35)]{Heller:2020uuy} (and verified numerically in \code{verify.py} Suite~5b), along the ray toward $k_{c,1}$ the hydrodynamic sound pole crosses the logarithmic branch cut on the principal physical sheet slightly earlier at $K \approx 0.736745$ before reaching the non-principal-sheet collision at $0.74104$; thus the RTA sound entry in Table~\ref{tab:benchmarks} tests coefficient-level compatibility at the continued Taylor radius rather than physical-sheet pole validity across the full disc $|k|<0.74104$.
+  \item \textbf{Maxwell--Cattaneo and Conformal MIS:} Isolated Maxwell--Cattaneo shear channel $\omega^2 + i\omega - v^2 k^2 = 0$ ($v\in(0,1]$; note full conformal MIS restricts $D/\tau\le \frac{1}{2}$, i.e.\ $v\le 1/\sqrt{2}$) with $R\beta_2 = -v/2$, $R^3\beta_4 = -v/8$; conformal MIS sound $\omega^3 + i\omega^2 - (\frac{1}{3}+\frac{4}{3}r)k^2\omega - \frac{i}{3}k^2 = 0$ ($r=D/\tau\in(0,\frac{1}{2}]$); boosted Maxwell--Cattaneo ($c_f=1$, boost velocity $v=\alpha_1\in(0,1)$) governed by $\omega^2 - k^2 + i\gamma(\omega - vk) = 0$ ($\gamma = (1-v^2)^{-1/2}$), whose discriminant $(2k+i\gamma v)^2 - 1$ vanishes at $k_c = (\pm 1 - i\gamma v)/2$ giving exact branch radius $R = |k_c| = \gamma/2 = \frac{1}{2\sqrt{1-v^2}}$, $\beta_2 = -(1-v^2)^{3/2}$, and $R\Gamma_s = -2R\beta_2 = 1 - v^2$.
+  \item \textbf{Conformal BDNK sound~\cite{Serantes:2026ser}:} Quartic spectral curve~\cite[Eq.~(7.49)]{Serantes:2026ser} in units $\bar\eta = 1$ with $\cs^2 = \frac{1}{3}$, written in $s=-i\omega$ and $z=k^2$,
+  \[
+    s^4 + \!\left(\frac{1}{a_1}+\frac{1}{a_2}\right)\!s^3 + \!\left(\frac{1}{a_1 a_2} + \Big(\frac{1}{3}+\phi_2+\chi_2\Big)z\right)\!s^2 + \frac{4+a_1+a_2}{3 a_1 a_2}z\,s + \frac{z}{3 a_1 a_2} + \frac{\chi_2}{3}z^2 = 0,
+  \]
+  with $\phi_2 = \frac{4}{3}(\frac{1}{a_1}+\frac{1}{a_2})$ and $\chi_2 = \frac{1}{3}(1-\frac{4}{a_1})$, checked across causal frames $(a_1,a_2)\in\{(25,25),(10,10),(6,12),(8,8)\}$ via the exact quartic discriminant polynomial $\operatorname{Disc}_s(P)=0$ in $z$ (in general, the minimum discriminant-root modulus provides a conservative lower bound on $R_{\mathrm{true}}$ unless branch-continued from $z=0$ to identify the colliding modes; finite radial branch continuation confirms hydrodynamic/non-hydrodynamic collisions at the nearest discriminant root for MIS sound, $3\times 3$ SH diffusion, and BDNK frames $(8,8)$, $(25,25)$, and $(10,10)$, whereas for the non-Table-\ref{tab:benchmarks} frame $(6,12)$ the nearest discriminant root $z_*\approx +0.006409$ is a collision between two gapped non-hydrodynamic modes). At $a_1=a_2=8$, setting $s=y/8$, $z=Z/64$, and $Y=y(y+1)$ reduces the quartic identically to $Y^2+\frac{5}{6}ZY+\frac{1}{3}Z+\frac{1}{18}Z^2=0$, whose hydrodynamic double root $Y=-\frac{1}{4}$ gives $(4Z+3)(2Z+3)=0$, hence $z_*=-\frac{3}{256}$, $R_{\mathrm{true}}=\frac{\sqrt{3}}{16}$, $R\Gamma_s = \frac{1}{4\sqrt{3}}\approx 0.1443$, and exact third-order dispersion $\alpha_3 = -\frac{2}{3\sqrt{3}}$, $R^2\alpha_3 = -\frac{\sqrt{3}}{384}\approx -0.004511$ (plotted in Fig.~\ref{fig:sound}b and checked in \code{verify.py} Suite~5d).
+  \item \textbf{Causal $3\times 3$ symmetric-hyperbolic diffusion ($\beta_4 > 0$):} Spectral curve $\det(\omega I + i H - k V) = 0$ with $H=\operatorname{diag}(0,1,a)$ ($a>0$) and tridiagonal Hermitian $V$ having off-diagonals $(v_1, v_2)$ ($v_1^2+v_2^2 < 1$), yielding $\omega(\omega+i)(\omega+ia) - k^2\big(v_1^2(\omega+ia)+v_2^2\omega\big) = 0$ with $\beta_2 = -v_1^2$ and $\beta_4 = \frac{v_1^2}{a}(v_2^2 - a v_1^2) > 0$ provided $v_2^2 > a v_1^2$, probing the small-$D$, positive-$\beta_4$ vertical-tangent regime where the full-disc bound shrinks by an order of magnitude below HSSW's ceiling.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Physical Model / Channel & Coordinates / Value & Certified Full-Disc & HSSW~\cite{Heller:2023jtd} & Tightening \\
+\midrule
+$\mathcal{N}=4$ SYM shear~\cite{Grozdanov:2019uhi} & $(-0.7457, -0.2544)$ & $[-\frac{64}{15\pi},\, 1.0206]$ & $[-\frac{64}{15\pi},\, 1.0263]$ & $\ge 0.55\%$ \\
+Conformal RTA charge ($R=\pi/2$) & $(-0.5236, -0.0861)$ & $[-\frac{64}{15\pi},\, 1.1444]$ & $[-\frac{64}{15\pi},\, 1.1729]$ & $\ge 2.4\%$ \\
+Conformal RTA shear ($R=\frac{3}{2}$, $\beta_4>0$) & $(-0.3000, +0.0193)$ & $[-\frac{64}{15\pi},\, 1.0576]$ & $[-\frac{64}{15\pi},\, 1.1640]$ & $\ge 9.1\%$ \\
+Maxwell--Cattaneo shear ($v=1$) & $(-0.5000, -0.1250)$ & $[-\frac{64}{15\pi},\, 1.1463]$ & $[-\frac{64}{15\pi},\, 1.1794]$ & $\ge 2.8\%$ \\
+$3\times 3$ SH diff $(0.30,0.95,0.10)$ & $(-0.02845, +0.02540)$ & $[-\frac{64}{15\pi},\, 0.3776]$ & $[-\frac{64}{15\pi},\, 0.9421]$ & $\ge 59.9\%$ ($2.49\times$) \\
+$3\times 3$ SH diff $(0.10,0.99,0.02)$ & $(-0.00142, +0.00141)$ & $[-\frac{64}{15\pi},\, 0.0844]$ & $[-\frac{64}{15\pi},\, 0.9073]$ & $\ge 90.6\%$ ($10.7\times$) \\
+\midrule
+$\mathcal{N}=4$ SYM sound ($\cs=1/\sqrt{3}$) & $R\Gamma_s = 0.9428$ & $R\Gamma_s \le 2.348062$ & $\le 2.348108$ & $\ge 0.00196\%$ \\
+Conformal RTA sound (Taylor $R=0.7410$)$^\dagger$ & $R\Gamma_s = 0.1976$ & $R\Gamma_s \le 2.348062$ & $\le 2.348108$ & $\ge 0.00196\%$ \\
+Conformal MIS sound (max $D/\tau=\frac{1}{2}$) & $R\Gamma_s = 0.5066$ & $R\Gamma_s \le 2.348062$ & $\le 2.348108$ & $\ge 0.00196\%$ \\
+Conformal BDNK sound ($a_1=a_2=8$) & $R\Gamma_s = 0.1443$ & $R\Gamma_s \le 2.348062$ & $\le 2.348108$ & $\ge 0.00196\%$ \\
+Boosted MC ($v=0.95$, $R=\gamma/2$) & $R\Gamma_s = 0.0975$ & $R\Gamma_s \le 0.452960$ & $\le 0.560018$ & $\ge 19.11\%$ \\
+Boosted MC ($v=0.99$, $R=\gamma/2$) & $R\Gamma_s = 0.0199$ & $R\Gamma_s \le 0.114578$ & $\le 0.316230$ & $\ge 63.76\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Physical and phenomenological models compared with 50-digit outward-certified full-disc bounds (top: Theorem~\ref{thm:diffusion} upper bounds and exact common lower edge $-\frac{64}{15\pi}\approx -1.358122$, with $3\times 3$ SH radii certified via Vieta's formula and $\mathcal{N}=4$ SYM evaluated at $|\mathfrak{q}_c^{\mathrm{shear}}|^2 = 2.224$ from~\cite[Eq.~(4.20)]{Grozdanov:2019uhi} and checked across the robustness interval $[2.2239, 2.2241]$; bottom: Table~\ref{tab:sound_cert} certified upper bounds) versus HSSW~\eqref{eq:hssw_diff2}--\eqref{eq:hssw_sound2}. $^\dagger$Conformal RTA sound is a coefficient-level check at the continued Taylor radius $R=|k_{c,1}|\approx 0.74104$ (the principal-sheet pole crosses the logarithmic cut earlier at $K\approx 0.736745$~\cite{Heller:2020uuy}). Every listed model's coefficients lie strictly inside the certified full-disc region.}
+\label{tab:benchmarks}
+\end{table}
+
+\paragraph{Local-Disc vs.\ Globally Causal Hydrohedra.}
+Table~\ref{tab:benchmarks} and Figs.~\ref{fig:diffusion}--\ref{fig:sound} highlight an important physical distinction. For every standard conformal fluid at $\cs = 1/\sqrt{3}$ ($\mathcal{N}=4$ SYM, conformal RTA, conformal MIS, and conformal BDNK), full-disc microcausality improves HSSW's sound attenuation ceiling strictly within the certified continuum interval $[0.00196\%, 0.00695\%]$ ($2.348062$ versus $2.348108$), because the interior real-axis obstruction is non-perturbatively suppressed at moderate speeds (scaling as $\exp(-32/(\pi^2\cs^2))$ in the one-atom trial family of Theorem~\ref{thm:sound_dual}; moreover, our Theorem~\ref{thm:diffusion} two-node rational Gauss--Radau primal family immediately yields tight analytic lower bounds at moderate speeds). Likewise, canonical diffusive models ($\mathcal{N}=4$ SYM, RTA, Maxwell--Cattaneo) tighten by $0.55\%$--$9.1\%$ and sit well inside the boundary. The dramatic quantitative sharpening ($10.7\times$ in diffusion, $\ge 94.32\%$ in sound) occurs exclusively in the extreme corners $RD\to 0^+$ and $\cs\to 1^-$ (cf.\ transport-based stiff-fluid sound-speed constraints in nuclear matter~\cite{Hippert:2024hnr} and first-order near-luminal EFT cutoffs~\cite{Hui:2025hnz}). Even there, all globally causal benchmark models sit strictly inside our local-disc boundary, because the sharp local-disc extremizers~\eqref{eq:diff_primal_ext} carry boundary poles on $|k|=R$ and violate causality immediately outside $|k|<R$ (as also occurs in the non-dissipative local-disc problem~\cite{Pajer:2026ps}). Quantifying how much further \emph{global} microcausality on all of $\C$ (or finite-order polynomial structure~\cite{Serantes:2026ser} and causal UV completions~\cite{Gavassino:2023gdn,Brants:2026uv}) shrinks the allowed region away from the extreme corners remains an open physical problem.
+
+\section{Verification Archive and Reproducibility}
+\label{sec:formal}
+
+The companion archive (\code{exact-hydrohedron-v10}) separates the classical complex-analytic proofs (Riesz--Herglotz representation, half-disc minimum principle, minimax duality, and Stieltjes integration in Sections~\ref{sec:structure}--\ref{sec:sound}) from three reproducible computational layers:
+{\sloppy\hbadness=10000
+\begin{enumerate}
+  \item \textbf{Zero-dependency Lean~4 algebraic core} (\code{lean/ExactHydrohedron/}, Lean~\code{v4.36.0}): As auxiliary algebraic sanity checks (no analytic theorem is formalized in Lean), \code{DiffusionDual.lean} and \code{SoundDual.lean} certify 27 ordered-field identities over \code{LinOrdField} (instantiated by \code{RatQ}; specialization to $\R$ is meta-level) and five zero-axiom cleared-integer inequalities (\code{diff_pinch_rational_exact}, \code{hssw_diffusion_max_b4_interior_instability_witness}, \code{unconditional_diff_b4_strictly_below_hssw}, \code{sound_1atom_strict_cs_090}, and \code{sound_1atom_strict_cs_080}, paired classically with $\pi\in[3.14159,3.14160]$ and positive odd Taylor truncations of $\arctanh$). The build-time gate \code{AxiomAudit.lean} verifies zero \code{sorry}, zero \code{native_decide}, empty axiom sets on all five integer certificates, and axioms strictly within \code{[propext, Classical.choice, Quot.sound]} across all non-internal declarations in \code{ExactHydrohedron}.
+  \item \textbf{Pure-stdlib numerical checks and 50-digit continuum verifier} (\code{verify.py}, \code{certs/sound_continuum_certificates.json}, \code{test_verify_negative.py}): Requiring only the Python~3 standard library and zero bare \code{assert} statements (remaining active under \code{python3 -B -O}), \code{verify.py} separates two levels of checking. Suites~1--5 perform high-precision numerical, exact-rational, and Lean-source checks: Suite~1 reproduces all 8 rows of Table~\ref{tab:diff_cert} in 50-digit \code{decimal} against encoded reference values; Suite~2 evaluates the exact uncleared \code{Fraction} inequalities and mechanically cross-checks the cleared integer margins of the four analytic inequality certificates (\code{hssw_diffusion_max_b4_interior_instability_witness}, the primary inequality of \code{unconditional_diff_b4_strictly_below_hssw}, \code{sound_1atom_strict_cs_090}, and \code{sound_1atom_strict_cs_080}) against Suite~2's uncleared \code{Fraction} formulas, while \code{diff_pinch_rational_exact} (and the auxiliary $181/100 < 28/15$ threshold conjunct) are checked directly as cleared integer identities/comparisons; Suites~3--5 check bottom-edge admissibility, sound quartic/Stieltjes identities, and physical benchmarks (RTA cut-crossing, BDNK $(8,8)$ $\alpha_3$, and radial branch continuation). Suite~6 performs 50-digit outward-rounded continuum enclosure verification of Table~\ref{tab:sound_cert} (recomputing every bound and gapless partition from raw rational parameters while ignoring summary metadata), $M(0)\le 1.1463286823$, the exact $\cs=\frac{8}{3\pi}$ contact, and all six Table~\ref{tab:benchmarks} diffusion bounds. Its companion \code{test_verify_negative.py} verifies 29 targeted fault injections plus a directed-rounding regression check.
+  \item \textbf{Optional exploratory LP and figure script} (\code{scripts/reproduce_lp_and_figures.py}): Separated from zero-dependency \code{verify.py}, this \code{numpy}/\code{scipy}/\code{matplotlib} script (supporting \code{--output-dir}) regenerates Figs.~\ref{fig:diffusion}--\ref{fig:sound}, Table~\ref{tab:sound_cert}'s discretized \code{LP Est.} column, Section~\ref{sec:benchmarks}'s $(\cs, R^2\alpha_3)$ LP cross-section, and Remark~\ref{rem:conj_evidence}'s $\Delta(B)$ table under explicit $10^{-9}$ HiGHS feasibility tolerances.
+\end{enumerate}
+}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Enforcing relativistic microcausality $\ImPart\omega(k)\le |\ImPart k|$ on the entire prescribed analyticity disc $|k|<R$—simultaneously coupling the $r\to R$ boundary behavior to the real-axis linear stability cut $(-R,R)$—yields a canonical measure-domination geometry (Theorem~\ref{thm:structure}) bridging dissipative hydrodynamics~\cite{Heller:2023jtd} and the odd, gapless sector of non-dissipative dispersive EFTs~\cite{Pajer:2026ps}. For relativistic diffusion, the complete two-dimensional local-disc hydrohedron $\Hdiff$ is parametrized analytically with zero duality gap via a two-node rational Gauss--Radau extremizer, sharpening the unconditional fourth-order bound and revealing a $C^1$ vertical tangent $\lim_{RD\to 0^+} R^3\beta_4^{\max}(RD)/\sqrt{RD} = \frac{64}{5}\sqrt{\frac{2}{21\pi}}$ at the $RD=0$ facet. For relativistic sound and boosted diffusion, continuum strong duality and a Stieltjes trial measure establish a global non-asymptotic $(1-\cs)^{2/3}$ upper bound (ruling out the finite nonzero $R\beta_2$ limit speculated in~\cite[Footnote~2]{Heller:2023jtd}), while continuum-certified finite-atom primal--dual brackets tightly enclose $R\Gamma_s^{\max}(\cs)$ up to $\cs=0.999$. Settling Conjecture~\ref{conj:log_law} (the $\frac{4}{\pi}(1-\cs)\ln\frac{1}{1-\cs}$ logarithmic law and its prefactor $C_0$), extending rational Gauss--Radau duality to higher-order dissipative slices $(R\beta_2,R^3\beta_4,R^5\beta_6)$, and quantifying the gap between local-disc and globally causal hydrohedra~\cite{Serantes:2026ser,Brants:2026uv} remain compelling open problems.
+
+\paragraph{Authorship and AI Assistance.}
+Analytical derivations, manuscript drafting, the zero-dependency Lean~4 package (\code{ExactHydrohedron}), and the Python~3 verification and figure-reproduction scripts were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs presented in this manuscript and the independently reproducible Lean~4 and exact-rational certificates in the companion archive (\code{exact-hydrohedron-v10}).
+
+{\small\sloppy\hbadness=10000
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Heller:2022ejw}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``Rigorous bounds on transport from causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{130} (2023) 261601,
+\href{https://arxiv.org/abs/2212.07434}{arXiv:2212.07434 [hep-th]}.
+
+\bibitem{Heller:2023jtd}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``The space of transport coefficients allowed by causality'' (``The Hydrohedron: Bootstrapping Relativistic Hydrodynamics''),
+\emph{Nature Physics} \textbf{20} (2024) 1948,
+\href{https://arxiv.org/abs/2305.07703}{arXiv:2305.07703 [hep-th]}.
+
+\bibitem{Withers:2018srf}
+B.~Withers,
+``Short-lived modes from hydrodynamic dispersion relations,''
+\emph{JHEP} \textbf{06} (2018) 059,
+\href{https://arxiv.org/abs/1803.08058}{arXiv:1803.08058 [hep-th]}.
+
+\bibitem{Grozdanov:2019kge}
+S.~Grozdanov, P.~K.~Kovtun, A.~O.~Starinets, and P.~Tadi\'c,
+``On the convergence of the gradient expansion in hydrodynamics,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{122} (2019) 251601,
+\href{https://arxiv.org/abs/1904.01018}{arXiv:1904.01018 [hep-th]}.
+
+\bibitem{Grozdanov:2019uhi}
+S.~Grozdanov, P.~K.~Kovtun, A.~O.~Starinets, and P.~Tadi\'c,
+``The complex life of hydrodynamic modes,''
+\emph{JHEP} \textbf{11} (2019) 097,
+\href{https://arxiv.org/abs/1904.12862}{arXiv:1904.12862 [hep-th]}.
+
+\bibitem{Romatschke:2015gic}
+P.~Romatschke,
+``Retarded correlators in kinetic theory: branch cuts, poles and hydrodynamic onset transitions,''
+\emph{Eur.\ Phys.\ J.\ C} \textbf{76} (2016) 352,
+\href{https://arxiv.org/abs/1512.02641}{arXiv:1512.02641 [hep-th]}.
+
+\bibitem{Heller:2020uuy}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, V.~Svensson, and B.~Withers,
+``Convergence of hydrodynamic modes: insights from kinetic theory and holography,''
+\emph{SciPost Phys.} \textbf{10} (2021) 123,
+\href{https://arxiv.org/abs/2012.15393}{arXiv:2012.15393 [hep-th]}.
+
+\bibitem{Gavassino:2023plb}
+L.~Gavassino,
+``Bounds on transport from hydrodynamic stability,''
+\emph{Phys.\ Lett.\ B} \textbf{840} (2023) 137854,
+\href{https://arxiv.org/abs/2301.06651}{arXiv:2301.06651 [hep-th]}.
+
+\bibitem{Gavassino:2023gdn}
+L.~Gavassino, M.~M.~Disconzi, and J.~Noronha,
+``Dispersion relations alone cannot guarantee causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{132} (2024) 162301,
+\href{https://arxiv.org/abs/2307.05987}{arXiv:2307.05987 [hep-th]}.
+
+\bibitem{Hoult:2023clg}
+R.~E.~Hoult and P.~Kovtun,
+``Causality and classical dispersion relations,''
+\emph{Phys.\ Rev.\ D} \textbf{109} (2024) 046018,
+\href{https://arxiv.org/abs/2309.11703}{arXiv:2309.11703 [hep-th]}.
+
+\bibitem{Hippert:2024hnr}
+M.~Hippert, J.~Noronha, and P.~Romatschke,
+``Upper bound on the speed of sound in nuclear matter from transport,''
+\emph{Phys.\ Lett.\ B} \textbf{860} (2025) 139184,
+\href{https://arxiv.org/abs/2402.14085}{arXiv:2402.14085 [nucl-th]}.
+
+\bibitem{Hui:2025hnz}
+L.~Hui, A.~Nicolis, A.~Podo, and S.~Zhou,
+``Microcausality without Lorentz invariance,''
+\emph{JHEP} \textbf{07} (2025) 188,
+\href{https://arxiv.org/abs/2502.04215}{arXiv:2502.04215 [hep-th]}.
+
+\bibitem{Creminelli:2025clsz}
+P.~Creminelli, A.~Longo, B.~Salehian, and A.~Zahed,
+``Analyticity and positivity of Green's functions without Lorentz,''
+\emph{JHEP} \textbf{06} (2026) 135,
+\href{https://arxiv.org/abs/2512.10843}{arXiv:2512.10843 [hep-th]}.
+
+\bibitem{Hoult:2025ani}
+R.~E.~Hoult,
+``Causality constraints and anisotropic states,''
+\href{https://arxiv.org/abs/2512.24819}{arXiv:2512.24819 [hep-th]} (2025, rev.\ Jun.\ 2026).
+
+\bibitem{Gavassino:2026diff}
+L.~Gavassino,
+``The diffusion equation is compatible with special relativity,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{137} (2026) 022302,
+\href{https://arxiv.org/abs/2601.19464}{arXiv:2601.19464 [gr-qc]}.
+
+\bibitem{Gavassino:2026plb}
+L.~Gavassino,
+``How acausal equations emerge from causal dynamics,''
+\emph{Phys.\ Lett.\ B} \textbf{883} (2026) 141131,
+\href{https://arxiv.org/abs/2604.07031}{arXiv:2604.07031 [nucl-th]}.
+
+\bibitem{Brants:2026uv}
+R.~Brants,
+``Causal UV completions of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2605.21377}{arXiv:2605.21377 [hep-th]} (2026).
+
+\bibitem{Gavassino:2026prx}
+L.~Gavassino,
+``The Lorentzian geometry of relaxation,''
+\emph{Phys.\ Rev.\ X} \textbf{16} (2026) 041060,
+\href{https://arxiv.org/abs/2607.10148}{arXiv:2607.10148 [nucl-th]}.
+
+\bibitem{Gavassino:2026dia}
+L.~Gavassino,
+``The causal diamond of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2610.02416}{arXiv:2610.02416 [nucl-th]} (Oct.\ 2026).
+
+\bibitem{Creminelli:2026cmm}
+P.~Creminelli, M.~Mancini, and W.~P.~McBlain,
+``Microcausality bounds on dispersion laws,''
+\href{https://arxiv.org/abs/2611.17407}{arXiv:2611.17407 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Pajer:2026ps}
+E.~Pajer and B.~Salehian,
+``Microcausality bounds on real dispersion relations,''
+\href{https://arxiv.org/abs/2611.38176}{arXiv:2611.38176 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Serantes:2026ser}
+A.~Serantes,
+``Rigorous bounds on transport for hydrodynamic models,''
+\href{https://arxiv.org/abs/2612.02945}{arXiv:2612.02945 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Gavassino:2026nn}
+L.~Gavassino, Z.-L.~Zhou, and J.~Noronha,
+``Hydrodynamic universality classes in non-normal kinetic theory,''
+\href{https://arxiv.org/abs/2612.10150}{arXiv:2612.10150 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Whetstone:2026sq}
+Whetstone Math,
+``Sharp microcausality bounds for squared dispersion relations with branched roots,''
+\href{https://hexagonmath.org/2612.03374v1}{hexagon:2612.03374} (Dec.\ 2026).
+
+\bibitem{Rogosinski:1932}
+W.~Rogosinski,
+``\"Uber positive harmonische Entwicklungen und typisch-reelle Potenzreihen,''
+\emph{Math.\ Z.} \textbf{35} (1932) 93--121,
+\href{https://doi.org/10.1007/BF01186552}{doi:10.1007/BF01186552}.
+
+\bibitem{Robertson:1935}
+M.~S.~Robertson,
+``On the coefficients of a typically-real function,''
+\emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{41} (1935) 565--572,
+\href{https://doi.org/10.1090/S0002-9904-1935-06147-6}{doi:10.1090/S0002-9904-1935-06147-6}.
+
+\bibitem{Rudin:1987}
+W.~Rudin,
+\emph{Real and Complex Analysis}, 3rd ed.,
+McGraw--Hill, New York (1987).
+
+\bibitem{Kneser:1952}
+H.~Kneser,
+``Sur un th\'eor\`eme fondamental de la th\'eorie des jeux,''
+\emph{C.\ R.\ Acad.\ Sci.\ Paris} \textbf{234} (1952) 2418--2420.
+
+\bibitem{Fan:1953}
+K.~Fan,
+``Minimax theorems,''
+\emph{Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.} \textbf{39} (1953) 42--47.
+
+\bibitem{Sion:1958}
+M.~Sion,
+``On general minimax theorems,''
+\emph{Pacific J.\ Math.} \textbf{8} (1958) 171--176.
+
+\bibitem{Krein:1977}
+M.~G.~Krein and A.~A.~Nudelman,
+\emph{The Markov Moment Problem and Extremal Problems},
+Transl.\ Math.\ Monogr.\ \textbf{50}, AMS, Providence (1977).
+
+\bibitem{Goberna:1998}
+M.~A.~Goberna and M.~A.~L\'opez,
+\emph{Linear Semi-Infinite Optimization},
+Wiley, Chichester (1998).
+
+\bibitem{Gautschi:2001}
+W.~Gautschi,
+``The use of rational functions in numerical quadrature,''
+\emph{J.\ Comput.\ Appl.\ Math.} \textbf{133} (2001) 111--126,
+\href{https://doi.org/10.1016/S0377-0427(00)00637-3}{doi:10.1016/S0377-0427(00)00637-3}.
+
+\bibitem{LopezLagomasino:2008}
+G.~L\'opez Lagomasino, L.~Reichel, and L.~Wunderlich,
+``Matrices, moments, and rational quadrature,''
+\emph{Linear Algebra Appl.} \textbf{429} (2008) 2540--2554,
+\href{https://doi.org/10.1016/j.laa.2008.04.047}{doi:10.1016/j.laa.2008.04.047}.
+
+\bibitem{Schmudgen:2017}
+K.~Schm\"udgen,
+\emph{The Moment Problem},
+Graduate Texts in Mathematics \textbf{277}, Springer, Cham (2017),
+\href{https://doi.org/10.1007/978-3-319-64546-9}{doi:10.1007/978-3-319-64546-9}.
+
+\bibitem{Alahmadi:2022}
+J.~Alahmadi, M.~Prani\'c, and L.~Reichel,
+``Rational Gauss quadrature rules for the approximation of matrix functionals involving Stieltjes functions,''
+\emph{Numer.\ Math.} \textbf{151} (2022) 443--473,
+\href{https://doi.org/10.1007/s00211-022-01293-0}{doi:10.1007/s00211-022-01293-0}.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,249 @@
+{
+  "schema": "whetstone-theorem-map/v1",
+  "paper": "paper/main.pdf",
+  "title": "The Full-Disc Hydrohedron: Sharp Diffusion Bounds and Sound Attenuation Near the Light Cone",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "lean_package": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "root": "lean/",
+    "module": "ExactHydrohedron",
+    "audit_targets": 33,
+    "ordered_field_identities": 27,
+    "zero_axiom_integer_certificates": 5,
+    "audited_instances": 1,
+    "total_declarations": 182,
+    "total_declarations_note": "Count of all non-internal declarations in the ExactHydrohedron namespace (including Lean-generated structure, projection, and auxiliary declarations).",
+    "real_field_note": "The 27 polymorphic ordered-field identities are proved over LinOrdField and instantiated concretely by RatQ; application to R is a standard meta-level specialization (no real-number type is constructed in this zero-dependency package).",
+    "denominator_clearing_note": "The five zero-axiom cleared-integer certificates prove raw Int inequalities/identities via decide; for the four analytic inequality certificates (hssw_diffusion_max_b4_interior_instability_witness, the primary inequality conjunct of unconditional_diff_b4_strictly_below_hssw, sound_1atom_strict_cs_090, and sound_1atom_strict_cs_080), verify.py Suite 2 mechanically parses the Lean source expressions and cross-checks their cleared integer margins against Suite 2's uncleared Fraction formulas, while diff_pinch_rational_exact (and the auxiliary 181/100 < 28/15 threshold conjunct) are checked directly as cleared integer identities/comparisons.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_axiom_declarations": [
+      "ExactHydrohedron.diff_pinch_rational_exact",
+      "ExactHydrohedron.hssw_diffusion_max_b4_interior_instability_witness",
+      "ExactHydrohedron.unconditional_diff_b4_strictly_below_hssw",
+      "ExactHydrohedron.sound_1atom_strict_cs_090",
+      "ExactHydrohedron.sound_1atom_strict_cs_080"
+    ]
+  },
+  "verifiers": {
+    "stdlib_verifier": "verify.py",
+    "verifier_suites": 6,
+    "verifier_scope_note": "Suites 1-5 perform high-precision numerical, exact-rational, and mechanical Lean-source expression correspondence checks of the analytic results and benchmarks (including 50-digit pure-stdlib reproduction of all 8 rows of Table 1 to duality gap < 1e-47, RTA sound principal-sheet cut crossing at K ~ 0.736745 vs continued Taylor radius 0.74104, BDNK (8,8) alpha_3, and finite radial bijective branch continuation for polynomial models); Suite 6 performs 50-digit directed-rounding continuum enclosure verification of Table 2, M(0), c_s = 8/(3 pi) contact, and Table 3.",
+    "certificate_data": "certs/sound_continuum_certificates.json",
+    "certificate_metadata_note": "Summary fields such as RG_cert_ub, RG_lp, and n_intervals in certs/sound_continuum_certificates.json are non-authoritative archival metadata; verify.py Suite 6 ignores them and recomputes every bound and gapless partition from the raw rational witness parameters.",
+    "negative_suite": "test_verify_negative.py",
+    "negative_test_count": 29,
+    "directed_rounding_regression_checks": 1,
+    "exploratory_lp_and_figures_script": "scripts/reproduce_lp_and_figures.py"
+  },
+  "results": [
+    {
+      "id": "thm:structure",
+      "label": "Theorem 2.1",
+      "section": "2",
+      "title": "Canonical Poisson-Domination Representation on the Full Disc",
+      "summary": "An analytic hydrodynamic branch omega(k) = sum alpha_{2n+1} k^{2n+1} + i sum beta_{2n} k^{2n} obeying reality symmetry omega(k) = -conj(omega(-conj(k))) obeys full-disc microcausality Im omega(k) <= |Im k| on D iff its even/odd parts are represented uniquely by a probability measure d sigma and dominated signed measure |d rho| <= d sigma with d rho({0}) = 0 on [0, pi/2] satisfying real-axis Poisson domination (2/pi) int P_s(2 theta) d sigma(theta) >= Phi(s) for all s in [0, 1).",
+      "lean_declarations": [],
+      "supporting_algebraic_helpers": [
+        "ExactHydrohedron.RatQ.instLinOrdFieldRatQ",
+        "ExactHydrohedron.slit_disc_im_sq_identity",
+        "ExactHydrohedron.even_odd_parity_bounds",
+        "ExactHydrohedron.even_part_le_majorant",
+        "ExactHydrohedron.poisson_denom_identity",
+        "ExactHydrohedron.poisson_denom_pos",
+        "ExactHydrohedron.poisson_num_pos",
+        "ExactHydrohedron.poisson_kernel_antitone",
+        "ExactHydrohedron.poisson_at_zero",
+        "ExactHydrohedron.poisson_at_one"
+      ],
+      "classical_only_steps": [
+        "Riesz-Herglotz positive harmonic representation of u_pm = U_harm - Im omega(+- k) on D",
+        "Explicit four-quadrant pushforward d sigma = (1/4) q_*(d tilde sigma) and d rho = (1/4) q_*(sgn(sin psi) d tilde rho) onto [0, pi/2] with d rho({0}) = 0 uniqueness normalization and explicit four-map quadrant unfolding",
+        "Half-disc harmonic minimum principle on D_+ including boundary corners zeta = +- 1"
+      ],
+      "verify_checks": [],
+      "figures": []
+    },
+    {
+      "id": "rem:unification",
+      "label": "Remark 2.2",
+      "section": "2",
+      "title": "Recovery of Circle-Only (HSSW 2305.07703) and Non-Dissipative (Odd-Gapless Pajer-Salehian 2611.38176) Limits",
+      "summary": "Places both prior frameworks in a single geometric hierarchy: saturating real-axis Poisson domination with equality fixes all cosine moments on [0, pi/2] and by uniform density of span{cos(2n theta)} in C([0, pi/2]) uniquely forces d sigma(theta) = sin(theta) d theta, recovering the odd, gapless sector (even bounded profiles q(-x) = q(x) via q(cos theta) = p(theta)) of Pajer-Salehian (whose full profile space also allows even and mixed-parity real branches); dropping real-axis Poisson domination is equivalent under the four-quadrant unfolding to d mu_pm >= 0 on T, recovering HSSW's r -> R circle moment cone.",
+      "lean_declarations": [],
+      "classical_only_steps": [
+        "Uniform density of span{cos(2n theta)} in C([0, pi/2]) forcing d sigma(theta) = sin(theta) d theta when g(s) = 0",
+        "Identification of dropped Poisson domination (d mu_pm >= 0 on T) with HSSW's r -> R circle moment cone"
+      ],
+      "verify_checks": [],
+      "figures": []
+    },
+    {
+      "id": "prop:hssw_instab",
+      "label": "Proposition 3.1",
+      "section": "3.1",
+      "title": "Interior Real-Axis Instability of HSSW Circle-Only Saturators",
+      "summary": "Any circle-causal measure with support bounded away from 0 violates real-axis stability Im omega(sqrt(s_*) R) = R g(s_*) > 0 strictly inside (-R, R), rigorously proving and quantifying the interior violation remarked in HSSW 2305.07703v2 Appendices B.1-B.2 across all upper-boundary saturators of our Eq. (4) (HSSW Eq. (5)) on x_1 in (0, 2/3] and all sound saturators of our Eq. (5) (HSSW Eq. (12)) for c_s in (0, 1]. Lean certifies the cleared integer inequality establishing (pi/2) g_HSSW(81/100) > 2/25 > 0 (correspondence checked mechanically in verify.py Suite 2).",
+      "lean_declarations": [
+        "ExactHydrohedron.hssw_diffusion_max_b4_interior_instability_witness"
+      ],
+      "classical_only_steps": [
+        "Asymptotic logarithmic dominance Phi(s) = (1/pi)(1-s) ln(4/(1-s)) + O((1-s)^2 ln(1/(1-s))) vs O(1-s) away from theta = 0",
+        "Jensen and Cauchy-Schwarz uniqueness of circle-only saturators",
+        "Strict positivity of odd Taylor tail of arctanh(9/10) beyond S_4(9/10) linking cleared integer certificate to g_HSSW(81/100)"
+      ],
+      "verify_checks": [
+        "check_suite_2_exact_rational_certs"
+      ],
+      "figures": [
+        "paper/figures/fig1_diffusion_hydrohedron.pdf"
+      ]
+    },
+    {
+      "id": "thm:diffusion",
+      "label": "Theorem 3.2",
+      "section": "3.2",
+      "title": "Exact Complete 2D Diffusion Hydrohedron H_diff^(2)",
+      "summary": "Complete analytic solution of H_diff^(2): right vertical edge {0} x [-64/(15 pi), 0] and flat bottom edge R^3 beta_4 >= -64/(15 pi) are sharp across all R beta_2 in [-16/(3 pi), 0]; curved upper boundary has zero primal-dual gap for all lambda in R (reduced to a unique 1D transcendental root t_0(lambda), with dual uniqueness up to the s=0 gauge shift for all lambda in R including lambda = -4, and strict monotonicity d(RD)/dlambda = -8 t_0'(lambda) int x(x-x_1)^2/(t_0+x)^3 dmu < 0) via a 1-atom real-axis dual with cubic slack 8 x (x - x_1)^2 / (t + x) >= 0, cancellation-free Stieltjes objective J_lambda(t) = 16 int x(x-x_1)^2/(t+x) d mu > 0, and explicit 2-atom holomorphic primal omega_*(k) whose global admissibility H(t) <= 0 follows immediately from an exact negative-remainder rational kernel identity; unconditional maximum sharpens from 56/(15 pi) = 1.18836 to 1.1463286822... (50-digit certified <= 1.1463286823); exact small-D C^1 vertical tangent obeys M(lambda) = C/lambda + 4C/(15 lambda^2) + O(lambda^{-3}) and lim_{RD -> 0^+} R^3 beta_4^max(RD) / sqrt(RD) = (64/5) sqrt(2/(21 pi)).",
+      "lean_declarations": [
+        "ExactHydrohedron.diff_cubic_factor_identity",
+        "ExactHydrohedron.diff_dual_slack_nonneg",
+        "ExactHydrohedron.diff_dual_weight_identity",
+        "ExactHydrohedron.diff_primal_negative_remainder_cleared",
+        "ExactHydrohedron.diff_primal_negative_remainder_identity",
+        "ExactHydrohedron.diff_pinch_quadratic_cleared",
+        "ExactHydrohedron.diff_pinch_quadratic_min",
+        "ExactHydrohedron.legendre_sqrt_pinch",
+        "ExactHydrohedron.bottom_edge_poisson_dominance_cleared",
+        "ExactHydrohedron.bottom_edge_poisson_dominance_nonneg",
+        "ExactHydrohedron.bottom_edge_alpha_shift_nonneg",
+        "ExactHydrohedron.diff_pinch_rational_exact",
+        "ExactHydrohedron.unconditional_diff_b4_strictly_below_hssw"
+      ],
+      "classical_only_steps": [
+        "Weak-* compactness of the feasible primal set, cancellation-free Stieltjes form of J_lambda(t), strict unimodality via Psi'(t_0) > 0, complementary-slackness uniqueness (including lambda = -4), and strict monotonicity d(RD)/dlambda = -8 t_0'(lambda) int x(x-x_1)^2/(t_0+x)^3 dmu < 0 yielding the C^1 diffeomorphic upper boundary and local (RD(y), y) branch near (0, 0)",
+        "Integration of the Lean-certified negative-remainder kernel identity against d mu(x) using Psi(t_0) = 0",
+        "Exact moment-ratio limit x_1(t_0) = 4/5 + O(t_0^{-1}), two-term Stieltjes expansion M(lambda) = C/lambda + 4C/(15 lambda^2) + O(lambda^{-3}), thresholded Legendre pinching, and convex difference-quotient differentiation proving lim_{RD->0^+} R^3 beta_4^max(RD)/sqrt(RD) = (64/5) sqrt(2/(21 pi))",
+        "Classical pi in [3.14159, 3.14160] and positive odd Taylor tail S_6(41/50) < arctanh(41/50) linking unconditional_diff_b4_strictly_below_hssw to R^3 beta_4 < 56/(15 pi)"
+      ],
+      "verify_checks": [
+        "check_suite_1_diffusion_primal_dual",
+        "check_suite_2_exact_rational_certs",
+        "check_suite_3_bottom_edge",
+        "check_suite_5_physical_benchmarks",
+        "check_suite_6_certified_sound_brackets_and_a3_touch"
+      ],
+      "figures": [
+        "paper/figures/fig1_diffusion_hydrohedron.pdf"
+      ]
+    },
+    {
+      "id": "rem:gauss_radau",
+      "label": "Remark 3.3",
+      "section": "3.2",
+      "title": "Rational Gauss-Radau Quadrature Lineage and the RD=0 Vertical Facet",
+      "summary": "Identifies the primal extremizer of Theorem 3.2 as a two-node rational Gauss-Radau quadrature rule (Gautschi 2001; Lopez Lagomasino-Reichel-Wunderlich 2008; Alahmadi-Pranic-Reichel 2022) for the modified measure d mu_{t_0}(x) = (t_0 + x)^{-2} d mu(x) with prescribed node at x=0 and free node x_1 = (int x^2 d mu_{t_0})/(int x d mu_{t_0}), and notes points on the RD=0 vertical facet realized by our bottom-edge construction (alpha=2/3), non-normal kinetic theories (Gavassino-Zhou-Noronha 2612.10150), and symmetrizing HSSW Footnote 4 (whose raw formula breaks reality symmetry at O(k^6)).",
+      "lean_declarations": [],
+      "classical_only_steps": [
+        "Identification of (c_0, c_1, x_1) with the two-node left rational Gauss-Radau rule for Stieltjes transforms of d mu"
+      ],
+      "verify_checks": [],
+      "figures": []
+    },
+    {
+      "id": "thm:sound_dual",
+      "label": "Theorem 4.1",
+      "section": "4",
+      "title": "Exact Dual for Full-Disc Sound Attenuation and One-Atom Quartic Bound",
+      "summary": "Proves continuum strong duality for R Gamma_s^max(c_s) = 2 D_s^max(c_s) across all c_s in [0, 1] via the Kneser-Fan/Sion minimax theorem on weak-* compact P([0, pi/2]) vs finitely supported dual measures; recovers HSSW 32/(3 pi) - pi c_s^2 at d nu = 0 (with exact piecewise K_min(B) = 1 + B^2/8 on [0,4] and B - 1 on [4, infty)); constructs explicit 1-atom quartic certificate S(u) = 2 (u - u_1)^2 (u - u_2)^2 / (t + u^2) >= 0 valid for every 0 < u_1 < u_2 < 1 and proving strict (non-exact) tightening below HSSW for every c_s in (0, 1] (with fixed-c_s trial-family sign-change scale exp(-32/(pi^2 c_s^2))), plus cleared integer certificates at c_s = 4/5 and c_s = 9/10 (correspondence mechanically checked in verify.py Suite 2).",
+      "lean_declarations": [
+        "ExactHydrohedron.sound_quartic_factor_identity",
+        "ExactHydrohedron.sound_dual_slack_nonneg",
+        "ExactHydrohedron.sound_hssw_recovery_identity",
+        "ExactHydrohedron.sound_hssw_quadratic_min",
+        "ExactHydrohedron.bounded_kernel_am_gm",
+        "ExactHydrohedron.bounded_kernel_range",
+        "ExactHydrohedron.sound_1atom_strict_cs_090",
+        "ExactHydrohedron.sound_1atom_strict_cs_080"
+      ],
+      "classical_only_steps": [
+        "Kneser-Fan/Sion minimax continuum strong duality proof over P([0, pi/2]) x (R_{>=0} x M_+^{fin}([0, 1))) and Tonelli justification via S_{K,B,nu}(0) >= 0",
+        "Fixed-c_s small-u_1 logarithmic asymptotic expansion proving strict sharpening for every fixed c_s in (0, 1]",
+        "Classical pi in [3.14159, 3.14160] and positive odd Taylor tails S_7(4/5) < arctanh(4/5), S_11(9/10) < arctanh(9/10) linking cleared integer certificates sound_1atom_strict_cs_090 and sound_1atom_strict_cs_080 to R(-beta_2)^max < HSSW"
+      ],
+      "verify_checks": [
+        "check_suite_2_exact_rational_certs",
+        "check_suite_4_sound_quartic_and_global_bound",
+        "check_suite_5_physical_benchmarks",
+        "check_suite_6_certified_sound_brackets_and_a3_touch"
+      ],
+      "figures": [
+        "paper/figures/fig2_sound_hydrohedron.pdf"
+      ]
+    },
+    {
+      "id": "thm:stiff_global",
+      "label": "Theorem 4.2",
+      "section": "4.1",
+      "title": "Global Non-Asymptotic Stiff-Fluid Bound and Exact Linear Lower Bounds",
+      "summary": "Via exact Stieltjes reformulation on [0, infty) with finite positive dual measure d eta (retaining the v=0 boundary atom r_0 = d eta({0}) with g(0) = 8/pi^2) and uniform dual density d eta = B 1_{[0, B/pi]} dv, proves Delta(B) <= 64 pi / (45 B^2) for all B > 0 and global non-asymptotic bound R Gamma_s^max(c_s) <= 2 (48 pi / 5)^{1/3} (1 - c_s)^{2/3} -> 0 (rigorously ruling out the finite-R beta_2 limit speculated in HSSW 2305.07703v2 Footnote 2, and tightening HSSW for c_s >= 0.988), plus explicit linear primal lower bounds (32/(3 pi)) eps and 8 eps - O(eps^{5/3}). Accompanied by Table 2 strictly outward-rounded continuum-certified two-sided primal-dual brackets verified via 50-digit ROUND_FLOOR/ROUND_CEILING monotonicity enclosures up to c_s = 0.999.",
+      "lean_declarations": [
+        "ExactHydrohedron.convex_combo_poisson_dom",
+        "ExactHydrohedron.poisson_kernel_antitone"
+      ],
+      "classical_only_steps": [
+        "Exact bounded-kernel change of variables v = (1-s)/(2 sqrt(s)) on [0, infty) with explicit v=0 atom r_0",
+        "Integration of arctan y >= y - y^3/3 over [0, pi/2] and cubic Legendre minimization (with B -> infty at eps = 0)",
+        "Exact cut-edge integration eps = (4/pi)(delta/2 - sin(2 delta)/4) and R(-beta_2) = (16/(3 pi)) sin^3 delta as delta -> 0^+",
+        "Monotonicity-enclosure continuum verification of finite-atom dual upper bounds on [0, 1] and exact-unit-mass primal lower bounds on (0, infty) in 50-digit ROUND_FLOOR/ROUND_CEILING arithmetic (checked in verify.py Suite 6)"
+      ],
+      "verify_checks": [
+        "check_suite_4_sound_quartic_and_global_bound",
+        "check_suite_5_physical_benchmarks",
+        "check_suite_6_certified_sound_brackets_and_a3_touch"
+      ],
+      "figures": [
+        "paper/figures/fig2_sound_hydrohedron.pdf"
+      ]
+    },
+    {
+      "id": "conj:log_law",
+      "label": "Conjecture 4.3",
+      "section": "4.1",
+      "title": "Sharp Logarithmic Stiff-Fluid Sound Attenuation Law (Open Conjecture)",
+      "summary": "Conjectures Delta(B) = C_0 B exp(-(pi/2) B)(1 + o(1)) and Legendre-dual R Gamma_s^max(c_s) = (4/pi)(1 - c_s) ln(1/(1 - c_s)) + (4/pi)(1 - c_s) ln ln(1/(1 - c_s)) + O(1 - c_s) as c_s -> 1^-. Exploratory bounded-kernel LP evidence (C_0 ~ 3.75 across B in [4, 9] at 1e-9 tolerances) is separated into Remark 4.4.",
+      "lean_declarations": [],
+      "classical_only_steps": [
+        "Open problem: analytic proof of Delta(B) <= C_up B exp(-(pi/2) B), matching primal lower bound, and determination of C_0"
+      ],
+      "verify_checks": [],
+      "figures": [
+        "paper/figures/fig2_sound_hydrohedron.pdf"
+      ]
+    },
+    {
+      "id": "prop:a3_lower",
+      "label": "Proposition 5.1",
+      "section": "5.1",
+      "title": "Exact Lower-Boundary Contact and Strict Tightening in (c_s, R^2 alpha_3)",
+      "summary": "Proves that the full-disc lower boundary alpha_3^min(c_s) touches HSSW's lower boundary exactly at c_s = 8/(3 pi) (attained by d sigma = (1/3) delta_0 + (2/3) delta_{pi/2}, d rho = (2/3) delta_{pi/2}, giving R^2 alpha_3 = -8/(3 pi)) and strictly exceeds HSSW's lower boundary for every other speed c_s in [0, 1] \\ {8/(3 pi)} via cubic-slack pinning, Proposition 3.1, and weak-* compactness.",
+      "lean_declarations": [
+        "ExactHydrohedron.bottom_edge_poisson_dominance_nonneg"
+      ],
+      "classical_only_steps": [
+        "Cubic-slack uniqueness of HSSW's lower-boundary saturators on [4/(3 pi), 1] and support exclusion on [0, 4/(3 pi))",
+        "Proposition 3.1 interior instability and weak-* compactness forcing strict tightening away from c_s = 8/(3 pi)"
+      ],
+      "verify_checks": [
+        "check_suite_6_certified_sound_brackets_and_a3_touch"
+      ],
+      "figures": [
+        "paper/figures/fig2_sound_hydrohedron.pdf"
+      ]
+    }
+  ]
+}

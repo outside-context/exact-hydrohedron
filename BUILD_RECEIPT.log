@@ -1,0 +1,43 @@
+Lean (version 4.36.0, [platform redacted], commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: ExactHydrohedron: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/12] Built ExactHydrohedron.OrderedField (1.0s)
+✔ [4/12] Built ExactHydrohedron.DiffusionDual (1.4s)
+✔ [6/12] Built ExactHydrohedron.SoundDual (983ms)
+ℹ [8/12] Built ExactHydrohedron.AxiomAudit (1.2s)
+info: ExactHydrohedron/AxiomAudit.lean:15:0: 'ExactHydrohedron.RatQ.instLinOrdFieldRatQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:16:0: 'ExactHydrohedron.slit_disc_im_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:17:0: 'ExactHydrohedron.even_odd_parity_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:18:0: 'ExactHydrohedron.even_part_le_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:19:0: 'ExactHydrohedron.poisson_denom_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:20:0: 'ExactHydrohedron.poisson_denom_pos' depends on axioms: [propext]
+info: ExactHydrohedron/AxiomAudit.lean:21:0: 'ExactHydrohedron.poisson_num_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:22:0: 'ExactHydrohedron.poisson_kernel_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:23:0: 'ExactHydrohedron.poisson_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:24:0: 'ExactHydrohedron.poisson_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:25:0: 'ExactHydrohedron.diff_cubic_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:26:0: 'ExactHydrohedron.diff_dual_slack_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:27:0: 'ExactHydrohedron.diff_dual_weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:28:0: 'ExactHydrohedron.diff_primal_negative_remainder_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:29:0: 'ExactHydrohedron.diff_primal_negative_remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:30:0: 'ExactHydrohedron.diff_pinch_quadratic_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:31:0: 'ExactHydrohedron.diff_pinch_quadratic_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:32:0: 'ExactHydrohedron.legendre_sqrt_pinch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:33:0: 'ExactHydrohedron.bottom_edge_poisson_dominance_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:34:0: 'ExactHydrohedron.bottom_edge_poisson_dominance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:35:0: 'ExactHydrohedron.bottom_edge_alpha_shift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:36:0: 'ExactHydrohedron.diff_pinch_rational_exact' does not depend on any axioms
+info: ExactHydrohedron/AxiomAudit.lean:37:0: 'ExactHydrohedron.hssw_diffusion_max_b4_interior_instability_witness' does not depend on any axioms
+info: ExactHydrohedron/AxiomAudit.lean:38:0: 'ExactHydrohedron.unconditional_diff_b4_strictly_below_hssw' does not depend on any axioms
+info: ExactHydrohedron/AxiomAudit.lean:39:0: 'ExactHydrohedron.sound_quartic_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:40:0: 'ExactHydrohedron.sound_dual_slack_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:41:0: 'ExactHydrohedron.sound_hssw_recovery_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:42:0: 'ExactHydrohedron.sound_hssw_quadratic_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:43:0: 'ExactHydrohedron.bounded_kernel_am_gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:44:0: 'ExactHydrohedron.bounded_kernel_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:45:0: 'ExactHydrohedron.convex_combo_poisson_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactHydrohedron/AxiomAudit.lean:46:0: 'ExactHydrohedron.sound_1atom_strict_cs_090' does not depend on any axioms
+info: ExactHydrohedron/AxiomAudit.lean:47:0: 'ExactHydrohedron.sound_1atom_strict_cs_080' does not depend on any axioms
+info: ExactHydrohedron/AxiomAudit.lean:50:0: [AXIOM GATE PASSED] All 33 designated audit targets (27 ordered-field algebraic identities + 5 zero-axiom integer certificates + RatQ instance) + ALL 182 non-internal ExactHydrohedron.* declarations verified: 0 sorry, 0 native_decide, strictly [propext, Classical.choice, Quot.sound].
+✔ [10/12] Built ExactHydrohedron (814ms)
+Build completed successfully (12 jobs).

@@ -1,0 +1,6 @@
+name = "ExactHydrohedron"
+version = "0.1.0"
+defaultTargets = ["ExactHydrohedron"]
+
+[[lean_lib]]
+name = "ExactHydrohedron"

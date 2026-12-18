@@ -1,0 +1,110 @@
+{
+  "schema": "whetstone-archive-manifest/v1",
+  "package": "exact-hydrohedron-v10",
+  "title": "The Full-Disc Hydrohedron: Sharp Diffusion Bounds and Sound Attenuation Near the Light Cone",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "ai_assistance": "Analytical derivations, manuscript drafting, the zero-dependency Lean 4 package (ExactHydrohedron), and the Python 3 verification and figure-reproduction scripts were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs in paper/main.pdf and the independently reproducible Lean 4 and exact-rational certificates.",
+  "files": [
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 5619,
+      "sha256": "5c7afad672e115c3924db684dc906e13cecfc471b30716224337cafcb64b4a22"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "4951995b4467224c11bade2f4159f5fb3b102254ea2db810830410a7f0e1a1ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9515,
+      "sha256": "cf9d1d655f264a0c497d573ca6fd5d07b7d3e5528401c1fb61a66a8e6771e113"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 18582,
+      "sha256": "5031edcf65c699c29bd7e2c3c13fa560660dc8bffc43adead2b37f5d8d39119d"
+    },
+    {
+      "path": "assets/overview.png",
+      "bytes": 112140,
+      "sha256": "7e19127f4bf9459a14a6f4c4029b0e93c4b1a7bad56b59c0d2e0a2686876d7e5"
+    },
+    {
+      "path": "certs/sound_continuum_certificates.json",
+      "bytes": 8499,
+      "sha256": "b6ad839ba081eddd98e2b5f53ec405d14ac73b9ce6ced9f3ef78433f9c2c6849"
+    },
+    {
+      "path": "lean/ExactHydrohedron/AxiomAudit.lean",
+      "bytes": 5811,
+      "sha256": "83f64922cd2ecb1c12abab70b00dd1485ad452b7a8c9d82c6df2489c9e8c8930"
+    },
+    {
+      "path": "lean/ExactHydrohedron/DiffusionDual.lean",
+      "bytes": 35046,
+      "sha256": "1baa7097093fe5fed9550efcc833ea65b910aef28d64763ac73683f4535acc33"
+    },
+    {
+      "path": "lean/ExactHydrohedron/OrderedField.lean",
+      "bytes": 26406,
+      "sha256": "c0b53cf9eb2df7ac0d42837c5e47d21f2a06665ae7b5be2f0d22269e198436c8"
+    },
+    {
+      "path": "lean/ExactHydrohedron/SoundDual.lean",
+      "bytes": 10283,
+      "sha256": "62783498974cfd02fdd450d81ccb70c1332c1d1870ac1819215c59114fbd79bb"
+    },
+    {
+      "path": "lean/ExactHydrohedron.lean",
+      "bytes": 144,
+      "sha256": "08696a99a859f8525445f7867500c46e46015b69bff47f96149725ce8b99919c"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 122,
+      "sha256": "32f9e83beb13e20891ef4379f8524f6ec38bb5f25fa169d7d020997058e782e6"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/figures/fig1_diffusion_hydrohedron.pdf",
+      "bytes": 64491,
+      "sha256": "50c4c7ca90c404d2605ca4ff9c5ac8bed7bcf82256fdbd73df722098ac538679"
+    },
+    {
+      "path": "paper/figures/fig2_sound_hydrohedron.pdf",
+      "bytes": 62394,
+      "sha256": "f97bc86ea0d7296b356d7f19326ca615d48c161dd2f3c501d98c1f224321b098"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 739301,
+      "sha256": "e2c0e9f5c645af63e2349b3957c09c7766fd6e990f8d91c1849dee4013e0584d"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 106004,
+      "sha256": "22e9a660a0021342124183b43a38c557daad1ff079b95a5e0784d8750a0437dd"
+    },
+    {
+      "path": "scripts/reproduce_lp_and_figures.py",
+      "bytes": 23927,
+      "sha256": "c1a5b57cc113726ea1aaf75ab51f508c5e47274f4af2fcadfba99b91c0ae926b"
+    },
+    {
+      "path": "test_verify_negative.py",
+      "bytes": 8611,
+      "sha256": "ac313542b02439d49f8f3eb04bbe2aeac7274b232791ec3b3ac090971945cafb"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 91357,
+      "sha256": "4e67583c3b6ceb936bbc2b9c185a9bff93fa05e882c6a267c7d6cd6cbbb3326d"
+    }
+  ]
+}
